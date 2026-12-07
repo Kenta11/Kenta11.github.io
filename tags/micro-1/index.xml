@@ -1,13 +1,942 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MICRO-1 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/micro-1/</link><description>Recent content in MICRO-1 on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sat, 18 Mar 2023 19:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/micro-1/index.xml" rel="self" type="application/rss+xml"/><item><title>情報工学実験II（再々履修）</title><link>https://Kenta11.github.io/posts/2023-03-18-micro-alpha/</link><pubDate>Sat, 18 Mar 2023 19:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2023-03-18-micro-alpha/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>MICRO-1 の FPGA 実装をしました．
-最近 SystemVerilog を書き始めたことと，HDL 開発におけるテスト手法を調べたことで，何か成果を作りたくなったためです．&lt;/p></description></item><item><title>情報工学実験II（再履修）</title><link>https://Kenta11.github.io/posts/2022-09-23-micro1/</link><pubDate>Fri, 23 Sep 2022 22:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2022-09-23-micro1/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>　出身学科も出身専攻も，完全に名称が無くなってしまいましたね．
-過ごした時間に思いを馳せながら，マイクロプログラミングをしましょう（急展開）．&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>MICRO-1 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/micro-1/</link><description>Recent content in MICRO-1 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 19:35:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/micro-1/index.xml" rel="self" type="application/rss+xml"/><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>久しぶりに MICRO-1 を触る機会があったのだが，このマシンではジャンプできる範囲が狭いという点を思い出した．前に投稿した電卓プログラムはそれが原因で，最初に書いたバージョンではうまく動かなかった．そのため，うまくジャンプできるように，サブルーチンの並びを変えたり，命令数を削るなどの涙ぐましい努力をしたことを覚えている．</p>
+<p>ジャンプできる範囲が狭い理由は機械命令の実装にあって，PC 相対で 8bit の即値を加算する仕組みだからである．つまり，メモリ空間は 16bit と広大であるが，ジャンプできる範囲はジャンプ命令のアドレスから，-128 から 127 の範囲である．ちょっと長いサブルーチンを書いてしまうと，そのサブルーチンをまたぐようなジャンプができなくなる．（現にそれで苦しんだ）</p>
+<p>ただし，ジャンプできる範囲が狭いのは「機械命令の実装」が理由である．すなわち MICRO-1 そのものはジャンプできる範囲を制限しない．幸いにして EX 命令は好きに実装できる上に，よく考えたら命令長は 16 bit でなくてもいいのである．よって命令内に十分な大きさの即値を持たせて，メモリ空間のどこへでもジャンプできる機械命令を実装する余地があるのである．</p>
+<h1 id="ロングジャンプ可能な32bit-命令を考える">ロングジャンプ可能な32bit 命令を考える<a href="#%e3%83%ad%e3%83%b3%e3%82%b0%e3%82%b8%e3%83%a3%e3%83%b3%e3%83%97%e5%8f%af%e8%83%bd%e3%81%aa32bit-%e5%91%bd%e4%bb%a4%e3%82%92%e8%80%83%e3%81%88%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>今回考えるジャンプ命令は C 言語標準ライブラリにあるロングジャンプとは関係ないが，語感的に分かりやすいのでロングジャンプという．</p>
+<p>まず EX 命令はアセンブラ的には何を実装しても許される．なので EX 命令は 32bit 長の命令とする．アセンブラは 32bit 命令をサポートしていないが，DC 疑似命令で好きな符号をハンドアセンブルできるから，この仕組みをハックする．</p>
+<p>32bit 命令は以下の形式とする．</p>
+<ul>
+<li>1 word 目
+<ul>
+<li>op は 0xF</li>
+<li>ra, rb は今回使用しない</li>
+<li>nd は即値で，PC にセットする上位 8 bit として扱う</li>
+</ul>
+</li>
+</ul>
+<p>|15&hellip;12|11&hellip;10| 9&hellip; 8| 7&hellip; 0|
+|  op   |  ra   |   rb  |   nd  |</p>
+<ul>
+<li>2 word 目
+<ul>
+<li>基本的なエンコーディングは <del>考えるのが面倒なので</del> 既存の 16bit 命令と同じとする
+<ul>
+<li>BSR32: op = 0xE, ra = 2, rb = 2</li>
+<li>RET32: op = 0xE, ra = 2, rb = 3</li>
+</ul>
+</li>
+<li>nd は即値で，PC にセットする下位 8 bit として扱う</li>
+</ul>
+</li>
+</ul>
+<p>|15&hellip;12|11&hellip;10| 9&hellip; 8| 7&hellip; 0|
+|  op   |  ra   |   rb  |   nd  |</p>
+<p>絶対アドレッシングの命令って初めて見たかもしれない．でも動けばいいんです．</p>
+<h1 id="実装する">実装する<a href="#%e5%ae%9f%e8%a3%85%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>マイクロプログラムには以下の変更を行った．32 bit 命令に関係する箇所のみ抜粋した．今回実装する BSR32, RET32 命令以外の 32bit 命令は無く，想定していないエンコーディングの命令を読んだ場合は HLT する．</p>
+<pre tabindex="0"><code>*EX0:				;EX(OP=F)
+	R4:=R4 AND:SWP 0FF      ;R4 &lt;- R4[8:15], 0x00
+*
+	READ
+	PC:=PC+1                ;INCREMENT PROGRAM COUNTER
+*
+	R5:=MM AND FF           ;R5 &lt;- LOWER HALF OF INSTRUCTION (ND FIELD) 
+	IR:=LBUS                ;IR &lt;- INSTRUCTION
+*
+	R4:=R4+R5
+*
+	IOP	GOADD32       ;FUNCTIONAL BRANCH TO GOADD32...GOEX32
+				;JUMP TABLE
+*GOADD32:
+	SET HLT        		;OP=0
+*GOSUB32:
+	SET HLT        		;OP=1
+*GOAND32:
+	SET HLT        		;OP=2
+*GOOR32:
+	SET HLT        		;OP=3
+*GOXOR32:
+	SET HLT        		;OP=4
+*GOSHIFT32:
+	SET HLT        		;OP=5
+*GOMUNLT32:
+	SET HLT        		;OP=6
+*GODIV32:
+	SET HLT        		;OP=7
+*GOCMP32:
+	SET HLT        		;OP=8
+*GOMOVE32:
+	SET HLT        		;OP=9
+*GOLEA32:
+	SET HLT        		;OP=A
+*GOLX32:
+	SET HLT        		;OP=B
+*GOSTX32:
+	SET HLT        		;OP=C
+*GOSTACK32:
+	SET HLT        		;OP=D
+*GOBRANCH32:
+	GOTO	BRANCH320	;OP=E
+*GOEX32:
+	SET HLT        		;OP=F
+*BRANCH320:			;BP32,BZ32,BM32,BC32,BNP32,BNZ32,BNM32,BNC32,
+                                ;B32,BI32,BSR32,RET32,RIO32,WIO32,NOP32,HLT32(OP=E)
+	IAB	BP320             ;FUNCTIONAL BRANCH TO BP320-HLT320
+*BP320:
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*BSR320:				;BSR(OP=E,RA=2,RB=2)
+	R6:=R6+1		;INCREMENT ADDRESS-STACK POINTER
+*
+	WRITE
+	SET BY R6-R7		;TEST STACK OVERFLOW
+*
+	IF ZER=1 THEN STOV
+	SET BY PC               ;WRITE PC INTO ADDRESS STACK
+*
+	GOTO	FETCH
+	PC:=R4			;PC&lt;-D
+*RET320:				;RET(OP=E,RA=2,RB=3)
+	SET BY R6-3F		;TEST STACK UNDERFLOW
+*
+	IF ZER=1 THEN STUD
+	READ
+	R6:=R6-0		;DECREMENT ADDRESS-STACK POINTER
+	WITH ONE
+*
+	GOTO	FETCH
+	PC:=MM			;PC&lt;-ADDRESS STACK
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+*
+*
+*
+	SET HLT
+*
+</code></pre><p>動作確認用のプログラムは以下の通り．正確に実行されると，メッセージが出力されるはずである．もちろん，ジャンプ先は通常のジャンプ命令では到達不能である．</p>
+<pre tabindex="0"><code>TITLE SAMPLE
+        ORG 0140
+        EX 0, X&#34;81(0)
+        DC X&#34;EA40
+        LA 1, MSG0
+        BSR PRINT
+        HLT
+
+MSG0:   DC &#39; L
+        DC &#39; o
+        DC &#39; n
+        DC &#39; g
+        DC &#39;  
+        DC &#39; j
+        DC &#39; u
+        DC &#39; m
+        DC &#39; p
+        DC &#39;  
+        DC &#39; c
+        DC &#39; o
+        DC &#39; m
+        DC &#39; p
+        DC &#39; l
+        DC &#39; e
+        DC &#39; t
+        DC &#39; e
+        DC &#39; !
+        DC 0
+
+PRINT0: WIO  LPT
+        LEA  1, 1(1)
+PRINT:  LX   0, (1)
+        OR   0, (0)
+        BNZ  PRINT0
+        RET
+
+        ORG 8140
+        NOP
+        EX 0, (0)
+        DC X&#34;EB00
+END
+</code></pre><h1 id="m1sim-で実行する">m1sim で実行する<a href="#m1sim-%e3%81%a7%e5%ae%9f%e8%a1%8c%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>実行結果は下の通り．ロングジャンプに成功し，しかもジャンプ元に戻ることができた．期待通りのメッセージが出力された．</p>
+<pre tabindex="0"><code>Long jump complete!
+</code></pre><h1 id="まとめ">まとめ<a href="#%e3%81%be%e3%81%a8%e3%82%81" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>MICRO-1 の機械命令でジャンプできなかったアドレスに対して，マイクロプログラムを変更することでロングジャンプ用の命令を実現し，実際にジャンプできることを明らかにした．</p>
+<p>学生時代は EX 命令にせいぜい変わり種の 16bit 命令を実装する発想しかなかったが，今回のように可変長の命令を実装し，本来の機械命令と命令長では実現できなかった機能を設けられることが分かった．せっかくの CISC プロセッサなのだから，命令長なんて好きなだけ増やして遊んで良いのである．</p>
+]]></content></item><item><title>情報工学実験II（再々履修）</title><link>https://Kenta11.github.io/posts/2023-03-18-micro-alpha/</link><pubDate>Sat, 18 Mar 2023 19:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2023-03-18-micro-alpha/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>MICRO-1 の FPGA 実装をしました．
+最近 SystemVerilog を書き始めたことと，HDL 開発におけるテスト手法を調べたことで，何か成果を作りたくなったためです．</p>
+<h2 id="成果">成果<a href="#%e6%88%90%e6%9e%9c" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<ul>
+<li><a href="https://github.com/Kenta11/micro-alpha" target="_blank" >MICRO-alpha</a></li>
+</ul>
+<h2 id="micro-1-との相違点">MICRO-1 との相違点<a href="#micro-1-%e3%81%a8%e3%81%ae%e7%9b%b8%e9%81%95%e7%82%b9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>MICRO-alpha は MICRO-1 で実行できる制御命令を全てサポートしたのですが，実際に実装するにあたって，設計の細かな部分を変更しました．</p>
+<p>機械語の入出力命令はカードリーダとラインプリンタを扱うのですが，流石にそんなものは身の回りにありません．
+そこで UART を使ったシリアル通信で代用しました．</p>
+<p>入力命令は R0 レジスタにシリアル入力を書き込むように変更しました．
+ただし入力が無い場合が想定されるので，その場合は R0 をゼロクリアします．
+入力がないケースは少なくともテキストでは想定されていないので，やむを得ずこのような対処をしています．</p>
+<p>出力命令は R0 レジスタをシリアル出力するように変更しました．</p>
+<p>テキストでは，主記憶装置が「比較的大容量の記憶装置である」と書かれていますが，MICRO-1 の主記憶装置は現代の感覚ではかなり小さい（16bit x 64K）です．
+なので FPGA 実装では Block RAM を主記憶装置に充てました．</p>
+<p>また細かいところですが，制御装置の動作周波数はテキストの 20MHz ではなく 100MHz としました．
+これは実装した FPGA ボードのクロック入力と同じ動作周波数にしています．</p>
+<h2 id="遊び方">遊び方<a href="#%e9%81%8a%e3%81%b3%e6%96%b9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p><strong>（追記）v1.1.4 から CLI 上で Vivado プロジェクトを作成できるようにしました． v1.1.4 で遊ぶ場合は「Vivado プロジェクトを作成（v1.1.4 以降）」を参照してください．</strong></p>
+<h3 id="vivado-プロジェクトを作成v114-以前">Vivado プロジェクトを作成（v1.1.4 以前）<a href="#vivado-%e3%83%97%e3%83%ad%e3%82%b8%e3%82%a7%e3%82%af%e3%83%88%e3%82%92%e4%bd%9c%e6%88%90v114-%e4%bb%a5%e5%89%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p><a href="../2022-09-23-micro1" >以前の記事</a>で紹介したツールをインストールしたマシンで回路合成します．
+<a href="https://github.com/Kenta11/micro-alpha" target="_blank" >MICRO-alpha</a>のリポジトリをクローンして，そのディレクトリ内にて<a href="https://github.com/Kenta11/micro-alpha/releases/tag/v1.0.0" target="_blank" >リリースのページ</a>で公開している Vivado プロジェクト (micro-alpha-arty-a7-100.tar.gz) を解凍します．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/Kenta11/micro-alpha
+</span></span><span class="line"><span class="cl">$ <span class="nb">cd</span> micro-alpha
+</span></span><span class="line"><span class="cl">$ wget https://github.com/Kenta11/micro-alpha/releases/download/v1.0.0/micro-alpha-arty-a7-100.tar.gz
+</span></span><span class="line"><span class="cl">$ tar zxvf micro-alpha-arty-a7-100.tar.gz
+</span></span><span class="line"><span class="cl">$ tree -L <span class="m">1</span>
+</span></span><span class="line"><span class="cl">.
+</span></span><span class="line"><span class="cl">├── LICENSE
+</span></span><span class="line"><span class="cl">├── Makefile
+</span></span><span class="line"><span class="cl">├── README.md
+</span></span><span class="line"><span class="cl">├── micro-alpha-arty-a7-100.tar.gz
+</span></span><span class="line"><span class="cl">├── run.py
+</span></span><span class="line"><span class="cl">├── micro-alpha
+</span></span><span class="line"><span class="cl">├── script
+</span></span><span class="line"><span class="cl">├── src
+</span></span><span class="line"><span class="cl">├── tb
+</span></span></code></pre></div><p>マイクロプログラムを制御記憶に書き込むための COE ファイルを作成します．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ curl -s http://www.ced.is.utsunomiya-u.ac.jp/lecture/2022/jikkenb/micro/chap5/MICROONE <span class="p">|</span> iconv -f sjis -t utf8 <span class="p">|</span> tr -d <span class="s2">&#34;\32&#34;</span> &gt; MICROONE
+</span></span><span class="line"><span class="cl">$ rm1masm MICROONE -o MICROONE.o
+</span></span><span class="line"><span class="cl">$ python script/obj2coe.py MICROONE.o micro-alpha/micro-alpha.srcs/sources_1/ip/control_memory/control_program.coe
+</span></span></code></pre></div><p>続いて機械語プログラムを制御記憶に書き込むための COE ファイルを作成します．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ cat calculator 
+</span></span><span class="line"><span class="cl"><span class="p">;</span> This program is distributed under MIT LICENSE.
+</span></span><span class="line"><span class="cl"><span class="p">;</span> Copyright <span class="o">(</span>c<span class="o">)</span> <span class="m">2023</span> Kenta Arai
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 逆ポーランド記法電卓プログラム
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 実行例（<span class="o">(</span>3+4<span class="o">)</span>*<span class="o">(</span>4-2<span class="o">)</span>）
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="o">(</span>CALCULATOR<span class="o">)</span>&gt;&gt; <span class="m">3</span> <span class="m">4</span> + <span class="m">4</span> <span class="m">2</span> - *
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="m">14</span>
+</span></span><span class="line"><span class="cl">TITLE CALCULATOR
+</span></span><span class="line"><span class="cl">             ORG  <span class="m">140</span>
+</span></span><span class="line"><span class="cl">CALCULATOR0: LA   1, PROMPT
+</span></span><span class="line"><span class="cl">             BSR  PRINT
+</span></span><span class="line"><span class="cl">             LA   1, INPUT
+</span></span><span class="line"><span class="cl">             BSR  RWLINE
+</span></span><span class="line"><span class="cl">             LA   0, INPUT
+</span></span><span class="line"><span class="cl">             BSR  INTERPRET
+</span></span><span class="line"><span class="cl">             BSR  PUTINT
+</span></span><span class="line"><span class="cl">             B    CALCULATOR0
+</span></span><span class="line"><span class="cl">             HLT
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">;</span> データ領域
+</span></span><span class="line"><span class="cl">PROMPT:      DC   <span class="s1">&#39; (
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> c
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39; a
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> l
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39; c
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> <span class="o">)</span>
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39; &gt;
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> &gt;
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39;  
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   0
+</span></span></span><span class="line"><span class="cl"><span class="s1">INPUT:       DS   32
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 文字列を出力装置に書き込む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r1: 文字列の先頭アドレス}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">PRINT0:      WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  1, 1(1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">PRINT:       LX   0, (1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             OR   0, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  PRINT0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力装置から行を読む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r1: 行の書込み先アドレス}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">; NOTE: 読んだ文字は都度出力装置に書き込む
+</span></span></span><span class="line"><span class="cl"><span class="s1">RWLINE0:     STX  0, (1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  1, 1(1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">RWLINE:      BSR  READWORD
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   2, X&#34;0D
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  RWLINE0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;0A
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             STX  0, (1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力式を計算する
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r0: 入力文字列}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: {r1: 計算結果}
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET:   LX   1, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, 0       ; NULL
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   INTERPRET5
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, X&#34;20    ; SP
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, X&#34;2B    ; +
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET0:  CMP  1, X&#34;2D    ; -
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SUB  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET1:  CMP  1, X&#34;2A    ; *
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             MULT 1, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET2:  CMP  1, X&#34;2F    ; /
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET3
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DIV  1, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET3:  BSR  ISDIGIT    ; &#39;</span>0<span class="s1">&#39;-&#39;</span>9<span class="s1">&#39;
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   INTERPRET6
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BSR  ATOI
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET4:  ADD  0, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET5:  POP  1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET6:  RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 整数を出力装置に書き込む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r1: 数値}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">PUTINT:      LC   0, X&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;78
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[15:12] を出���
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SC   2, 4
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[11:8] を出力
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SC   2, 8
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[7:4] を出力
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SC   2, 12
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[3:0] を出力
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;0D
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;0A
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">DIGIT:       DC   X&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;31
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;32
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;33
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;34
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;35
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;36
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;37
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;38
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;39
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;41
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;42
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;43
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;44
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;45
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;46
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力装置から文字を読む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: {r0: 読んだ文字}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; NOTE: MICRO-alpha は入力が無い場合にヌル文字を読んだ扱いとする
+</span></span></span><span class="line"><span class="cl"><span class="s1">;       この関数はヌル文字以外を読むまで，入力装置から文字を読み続ける
+</span></span></span><span class="line"><span class="cl"><span class="s1">READWORD:    RIO  CR
+</span></span></span><span class="line"><span class="cl"><span class="s1">             OR   0, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   READWORD
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力文字列を数値に変換する
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r0: 入力文字列}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: {r0: 入力文字列(読み進めたアドレス), r1: 変換後の数値}
+</span></span></span><span class="line"><span class="cl"><span class="s1">ATOI:        LC   1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">ATOI0:       PUSH 1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   1, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BSR  ISDIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  ATOI1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">ATOI1:       MULT 1, 10
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   1, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SUB  1, X&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  1, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  0, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    ATOI0
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力文字が数字(&#39;</span>0<span class="s1">&#39;-&#39;</span>9<span class="err">&#39;</span><span class="o">)</span>であるかを判定する
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 入力: <span class="o">{</span>r1: 入力文字<span class="o">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 出力: <span class="o">{</span>r1: 判定結果<span class="o">(</span>1: 数字である，0: 数字でない<span class="o">)}</span>
+</span></span><span class="line"><span class="cl">ISDIGIT:     CMP  1, X<span class="s2">&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s2">             BM   ISDIGIT0
+</span></span></span><span class="line"><span class="cl"><span class="s2">             CMP  1, X&#34;</span><span class="m">39</span>
+</span></span><span class="line"><span class="cl">             BP   ISDIGIT0
+</span></span><span class="line"><span class="cl">             LC   1, <span class="m">1</span>
+</span></span><span class="line"><span class="cl">             RET
+</span></span><span class="line"><span class="cl">ISDIGIT0:    LC   1, <span class="m">0</span>
+</span></span><span class="line"><span class="cl">             RET
+</span></span><span class="line"><span class="cl">END
+</span></span><span class="line"><span class="cl">$ rm1asm calculator -o calculator.b
+</span></span><span class="line"><span class="cl">$ python script/obj2coe.py calculator.b micro-alpha/micro-alpha.srcs/sources_1/ip/main_memory/machine_program.coe
+</span></span></code></pre></div><h3 id="vivado-プロジェクトを作成v114-以降">Vivado プロジェクトを作成（v1.1.4 以降）<a href="#vivado-%e3%83%97%e3%83%ad%e3%82%b8%e3%82%a7%e3%82%af%e3%83%88%e3%82%92%e4%bd%9c%e6%88%90v114-%e4%bb%a5%e9%99%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li><strong>注意：Basys 3 で動かす場合は以下のように読み替えてください</strong>
+<ul>
+<li><code>fpga/arty-a7-100/</code> -&gt; <code>fpga/basys-3/</code></li>
+<li>Makefile の変数 <code>SCRIPT</code> を Basys3 用に切り替える</li>
+</ul>
+</li>
+</ul>
+<p><a href="../2022-09-23-micro1" >以前の記事</a>で紹介したツールをインストールしたマシンで回路合成します．
+<a href="https://github.com/Kenta11/micro-alpha" target="_blank" >MICRO-alpha</a>のリポジトリをクローンしてください．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/Kenta11/micro-alpha
+</span></span><span class="line"><span class="cl">$ <span class="nb">cd</span> micro-alpha
+</span></span><span class="line"><span class="cl">$ tree -L <span class="m">1</span>
+</span></span><span class="line"><span class="cl">.
+</span></span><span class="line"><span class="cl">├── LICENSE
+</span></span><span class="line"><span class="cl">├── Makefile
+</span></span><span class="line"><span class="cl">├── README.md
+</span></span><span class="line"><span class="cl">├── fpga
+</span></span><span class="line"><span class="cl">├── script
+</span></span><span class="line"><span class="cl">├── src
+</span></span><span class="line"><span class="cl">└── tb
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">5</span> directories, <span class="m">3</span> files
+</span></span></code></pre></div><p>マイクロプログラムを制御記憶に書き込むための COE ファイルを作成します．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ curl -s http://www.ced.is.utsunomiya-u.ac.jp/lecture/2022/jikkenb/micro/chap5/MICROONE <span class="p">|</span> iconv -f sjis -t utf8 <span class="p">|</span> tr -d <span class="s2">&#34;\32&#34;</span> &gt; MICROONE
+</span></span><span class="line"><span class="cl">$ rm1masm MICROONE -o MICROONE.o
+</span></span><span class="line"><span class="cl">$ python script/obj2coe.py arty-a7-100 MICROONE.o fpga/arty-a7-100/control_program.coe
+</span></span></code></pre></div><p>続いて，機械語プログラムを主記憶に書き込むための COE ファイルを作成します．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ cat calculator 
+</span></span><span class="line"><span class="cl"><span class="p">;</span> This program is distributed under MIT LICENSE.
+</span></span><span class="line"><span class="cl"><span class="p">;</span> Copyright <span class="o">(</span>c<span class="o">)</span> <span class="m">2023</span> Kenta Arai
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 逆ポーランド記法電卓プログラム
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 実行例（<span class="o">(</span>3+4<span class="o">)</span>*<span class="o">(</span>4-2<span class="o">)</span>）
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="o">(</span>CALCULATOR<span class="o">)</span>&gt;&gt; <span class="m">3</span> <span class="m">4</span> + <span class="m">4</span> <span class="m">2</span> - *
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="m">14</span>
+</span></span><span class="line"><span class="cl">TITLE CALCULATOR
+</span></span><span class="line"><span class="cl">             ORG  <span class="m">140</span>
+</span></span><span class="line"><span class="cl">CALCULATOR0: LA   1, PROMPT
+</span></span><span class="line"><span class="cl">             BSR  PRINT
+</span></span><span class="line"><span class="cl">             LA   1, INPUT
+</span></span><span class="line"><span class="cl">             BSR  RWLINE
+</span></span><span class="line"><span class="cl">             LA   0, INPUT
+</span></span><span class="line"><span class="cl">             BSR  INTERPRET
+</span></span><span class="line"><span class="cl">             BSR  PUTINT
+</span></span><span class="line"><span class="cl">             B    CALCULATOR0
+</span></span><span class="line"><span class="cl">             HLT
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">;</span> データ領域
+</span></span><span class="line"><span class="cl">PROMPT:      DC   <span class="s1">&#39; (
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> c
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39; a
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> l
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39; c
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> <span class="o">)</span>
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39; &gt;
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   &#39;</span> &gt;
+</span></span><span class="line"><span class="cl">             DC   <span class="s1">&#39;  
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   0
+</span></span></span><span class="line"><span class="cl"><span class="s1">INPUT:       DS   32
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 文字列を出力装置に書き込む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r1: 文字列の先頭アドレス}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">PRINT0:      WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  1, 1(1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">PRINT:       LX   0, (1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             OR   0, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  PRINT0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力装置から行を読む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r1: 行の書込み先アドレス}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">; NOTE: 読んだ文字は都度出力装置に書き込む
+</span></span></span><span class="line"><span class="cl"><span class="s1">RWLINE0:     STX  0, (1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  1, 1(1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">RWLINE:      BSR  READWORD
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   2, X&#34;0D
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  RWLINE0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;0A
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             STX  0, (1)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力式を計算する
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r0: 入力文字列}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: {r1: 計算結果}
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET:   LX   1, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, 0       ; NULL
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   INTERPRET5
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, X&#34;20    ; SP
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, X&#34;2B    ; +
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET0:  CMP  1, X&#34;2D    ; -
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SUB  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET1:  CMP  1, X&#34;2A    ; *
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             MULT 1, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET2:  CMP  1, X&#34;2F    ; /
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  INTERPRET3
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  3, 2
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DIV  1, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET4
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET3:  BSR  ISDIGIT    ; &#39;</span>0<span class="s1">&#39;-&#39;</span>9<span class="s1">&#39;
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   INTERPRET6
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BSR  ATOI
+</span></span></span><span class="line"><span class="cl"><span class="s1">             PUSH 1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET4:  ADD  0, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    INTERPRET
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET5:  POP  1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">INTERPRET6:  RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 整数を出力装置に書き込む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r1: 数値}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">PUTINT:      LC   0, X&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;78
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[15:12] を出���
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SC   2, 4
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[11:8] を出力
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SC   2, 8
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[7:4] を出力
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SC   2, 12
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LEA  2, (1)    ; r1[3:0] を出力
+</span></span></span><span class="line"><span class="cl"><span class="s1">             AND  2, X&#34;F
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LA   3, DIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  2, (3)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   0, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;0D
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LC   0, X&#34;0A
+</span></span></span><span class="line"><span class="cl"><span class="s1">             WIO  LPT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">DIGIT:       DC   X&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;31
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;32
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;33
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;34
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;35
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;36
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;37
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;38
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;39
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;41
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;42
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;43
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;44
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;45
+</span></span></span><span class="line"><span class="cl"><span class="s1">             DC   X&#34;46
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力装置から文字を読む関数
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: なし
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: {r0: 読んだ文字}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; NOTE: MICRO-alpha は入力が無い場合にヌル文字を読んだ扱いとする
+</span></span></span><span class="line"><span class="cl"><span class="s1">;       この関数はヌル文字以外を読むまで，入力装置から文字を読み続ける
+</span></span></span><span class="line"><span class="cl"><span class="s1">READWORD:    RIO  CR
+</span></span></span><span class="line"><span class="cl"><span class="s1">             OR   0, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BZ   READWORD
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力文字列を数値に変換する
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力: {r0: 入力文字列}
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 出力: {r0: 入力文字列(読み進めたアドレス), r1: 変換後の数値}
+</span></span></span><span class="line"><span class="cl"><span class="s1">ATOI:        LC   1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">ATOI0:       PUSH 1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   1, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BSR  ISDIGIT
+</span></span></span><span class="line"><span class="cl"><span class="s1">             CMP  1, 0
+</span></span></span><span class="line"><span class="cl"><span class="s1">             POP  1, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             BNZ  ATOI1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             RET
+</span></span></span><span class="line"><span class="cl"><span class="s1">ATOI1:       MULT 1, 10
+</span></span></span><span class="line"><span class="cl"><span class="s1">             LX   1, (0)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             SUB  1, X&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  1, (2)
+</span></span></span><span class="line"><span class="cl"><span class="s1">             ADD  0, 1
+</span></span></span><span class="line"><span class="cl"><span class="s1">             B    ATOI0
+</span></span></span><span class="line"><span class="cl"><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="s1">; 入力文字が数字(&#39;</span>0<span class="s1">&#39;-&#39;</span>9<span class="err">&#39;</span><span class="o">)</span>であるかを判定する
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 入力: <span class="o">{</span>r1: 入力文字<span class="o">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 出力: <span class="o">{</span>r1: 判定結果<span class="o">(</span>1: 数字である，0: 数字でない<span class="o">)}</span>
+</span></span><span class="line"><span class="cl">ISDIGIT:     CMP  1, X<span class="s2">&#34;30
+</span></span></span><span class="line"><span class="cl"><span class="s2">             BM   ISDIGIT0
+</span></span></span><span class="line"><span class="cl"><span class="s2">             CMP  1, X&#34;</span><span class="m">39</span>
+</span></span><span class="line"><span class="cl">             BP   ISDIGIT0
+</span></span><span class="line"><span class="cl">             LC   1, <span class="m">1</span>
+</span></span><span class="line"><span class="cl">             RET
+</span></span><span class="line"><span class="cl">ISDIGIT0:    LC   1, <span class="m">0</span>
+</span></span><span class="line"><span class="cl">             RET
+</span></span><span class="line"><span class="cl">END
+</span></span><span class="line"><span class="cl">$ rm1asm calculator -o calculator.b
+</span></span><span class="line"><span class="cl">$ python script/obj2coe.py arty-a7-100 calculator.b fpga/arty-a7-100/machine_program.coe
+</span></span></code></pre></div><p>make コマンドを実行すると，Vivado のプロジェクトが作成されます．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ make all
+</span></span><span class="line"><span class="cl">$ tree -L <span class="m">2</span> vivado
+</span></span><span class="line"><span class="cl">vivado
+</span></span><span class="line"><span class="cl">└── arty-a7-100
+</span></span><span class="line"><span class="cl">    ├── arty-a7-100.cache
+</span></span><span class="line"><span class="cl">    ├── arty-a7-100.gen
+</span></span><span class="line"><span class="cl">    ├── arty-a7-100.hw
+</span></span><span class="line"><span class="cl">    ├── arty-a7-100.ip_user_files
+</span></span><span class="line"><span class="cl">    ├── arty-a7-100.srcs
+</span></span><span class="line"><span class="cl">    └── arty-a7-100.xpr
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">7</span> directories, <span class="m">1</span> file
+</span></span></code></pre></div><h3 id="fpga-上で逆ポーランド記法プログラムを動作させる">FPGA 上で逆ポーランド記法プログラムを動作させる<a href="#fpga-%e4%b8%8a%e3%81%a7%e9%80%86%e3%83%9d%e3%83%bc%e3%83%a9%e3%83%b3%e3%83%89%e8%a8%98%e6%b3%95%e3%83%97%e3%83%ad%e3%82%b0%e3%83%a9%e3%83%a0%e3%82%92%e5%8b%95%e4%bd%9c%e3%81%95%e3%81%9b%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>Vivado で回路を合成し，Arty A7-100 に書き込みましょう．
+シリアル通信で Arty A7-100 にキーボード入力をしましょう．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ sudo screen /dev/ttyUSB1 <span class="m">115200</span>
+</span></span><span class="line"><span class="cl"><span class="o">(</span>calc<span class="o">)</span>&gt;&gt; <span class="m">3</span> <span class="m">4</span> + <span class="m">4</span> <span class="m">2</span> - *
+</span></span><span class="line"><span class="cl">0x000E
+</span></span><span class="line"><span class="cl"><span class="o">(</span>calc<span class="o">)</span>&gt;&gt; 
+</span></span></code></pre></div><p>逆ポーランド記法の電卓で計算ができました！</p>
+<h2 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>今年度は MICRO-1 で散々遊びました．
+もう遊びたくないですね．</p>
+<p>何の役に立つのか分からない実装ですが，誰かしらに貢献できたら良いですね．
+コンピュータ・アーキテクチャの歴史を学ぶ上で少しは参考になるのではないでしょうか．
+なるのか？
+ならなそう．</p>
+]]></content></item><item><title>情報工学実験II（再履修）</title><link>https://Kenta11.github.io/posts/2022-09-23-micro1/</link><pubDate>Fri, 23 Sep 2022 22:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2022-09-23-micro1/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　出身学科も出身専攻も，完全に名称が無くなってしまいましたね．
+過ごした時間に思いを馳せながら，マイクロプログラミングをしましょう（急展開）．</p>
+<h2 id="アセンブラ">アセンブラ<a href="#%e3%82%a2%e3%82%bb%e3%83%b3%e3%83%96%e3%83%a9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<h3 id="一覧">一覧<a href="#%e4%b8%80%e8%a6%a7" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li>機械語アセンブラ: <a href="https://github.com/Kenta11/rm1asm" target="_blank" >rm1asm</a></li>
+<li>マイクロアセンブラ: <a href="https://github.com/Kenta11/rm1masm" target="_blank" >rm1masm</a></li>
+</ul>
+<h3 id="特徴">特徴<a href="#%e7%89%b9%e5%be%b4" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li>Unicode対応</li>
+<li>マルチプラットフォームで動作（Windows，Linux，MacOS）</li>
+<li>エラー表示機能付き（期待に添える程のクオリティ<strong>ではない</strong>）</li>
+</ul>
+<h2 id="遊び方">遊び方<a href="#%e9%81%8a%e3%81%b3%e6%96%b9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　まずはアセンブラとシミュレータをインストールして下さい．
+アセンブラは<code>cargo install</code>でもインストールできますが，特にLinuxをお使いの方は<a href="https://github.com/Kenta11/rm1asm/releases/tag/v1.0.0" target="_blank" >パッケージ</a>からのインストールが便利です．
+シミュレータはWindowsユーザなら公式（？）に配布されているものを使いましょう．
+それ以外の方は自前でビルドして下さい．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/Kenta11/micro1
+</span></span><span class="line"><span class="cl">$ <span class="nb">cd</span> micro1
+</span></span><span class="line"><span class="cl">$ gcc m1sim.c -o m1sim
+</span></span></code></pre></div><p>　MICRO-1のマイクロプログラムをアセンブルします．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ curl -s http://www.ced.is.utsunomiya-u.ac.jp/lecture/2022/jikkenb/micro/chap5/MICROONE <span class="p">|</span> iconv -f sjis -t utf8 <span class="p">|</span> tr -d <span class="s2">&#34;\32&#34;</span> &gt; MICROONE
+</span></span><span class="line"><span class="cl">$ rm1masm MICROONE -o MICROONE.o
+</span></span></code></pre></div><p>　続いて機械語プログラムをアセンブルします．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ cat sqrt
+</span></span><span class="line"><span class="cl"><span class="p">;</span> This program is distributed under MIT LICENSE.
+</span></span><span class="line"><span class="cl"><span class="p">;</span> Copyright <span class="o">(</span>c<span class="o">)</span> <span class="m">2022</span> Kenta Arai
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 平方根を求めるプログラム
+</span></span><span class="line"><span class="cl"><span class="p">;</span> アルゴリズムは<span class="s2">&#34;バビロニア人の方法&#34;</span>である
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">TITLE SQRT
+</span></span><span class="line"><span class="cl">         L   1, X0
+</span></span><span class="line"><span class="cl">         L   3, ERROR
+</span></span><span class="line"><span class="cl"><span class="p">;</span> X<span class="o">(</span>n+1<span class="o">)</span>を計算
+</span></span><span class="line"><span class="cl">HEAD:    LEA 2, <span class="o">(</span>1<span class="o">)</span>
+</span></span><span class="line"><span class="cl">         LC  0, <span class="m">0</span>
+</span></span><span class="line"><span class="cl">         L   1, S
+</span></span><span class="line"><span class="cl">         BSR CALCXN1
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="p">|</span>X<span class="o">(</span>n+1<span class="o">)</span> - X<span class="o">(</span>n<span class="o">)</span><span class="p">|</span> &lt; ERROR の場合は計算を終了する
+</span></span><span class="line"><span class="cl">         SUB 2, <span class="o">(</span>1<span class="o">)</span>   <span class="p">;</span> X<span class="o">(</span>n<span class="o">)</span> - X<span class="o">(</span>n+1<span class="o">)</span>
+</span></span><span class="line"><span class="cl">         BSR ABS      <span class="p">;</span> <span class="p">|</span>X<span class="o">(</span>n+1<span class="o">)</span> - X<span class="o">(</span>n<span class="o">)</span><span class="p">|</span>
+</span></span><span class="line"><span class="cl">         SUB 2, <span class="o">(</span>3<span class="o">)</span>   <span class="p">;</span> <span class="p">|</span>X<span class="o">(</span>n+1<span class="o">)</span> - X<span class="o">(</span>n<span class="o">)</span><span class="p">|</span> - ERROR
+</span></span><span class="line"><span class="cl">         BNM HEAD
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 解を保存し，プログラムを終了
+</span></span><span class="line"><span class="cl">         ST  1, XN
+</span></span><span class="line"><span class="cl">         HLT
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">S:       DC  <span class="m">487</span>      <span class="p">;</span> 入力
+</span></span><span class="line"><span class="cl">X0:      DC  <span class="m">20</span>       <span class="p">;</span> 初期値X<span class="o">(</span>0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">ERROR:   DC  <span class="m">5</span>        <span class="p">;</span> エラー
+</span></span><span class="line"><span class="cl">XN:      DS  <span class="m">1</span>        <span class="p">;</span> 解X<span class="o">(</span>n<span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">;</span> X<span class="o">(</span>n+1<span class="o">)</span>を計算する関数
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 入力: <span class="o">{</span>r0: 0, r1: S, r2: X<span class="o">(</span>n<span class="o">)}</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 出力: <span class="o">{</span>r1: X<span class="o">(</span>n+1<span class="o">)</span>, r2: X<span class="o">(</span>n<span class="o">)}</span>
+</span></span><span class="line"><span class="cl">CALCXN1: DIV 0, <span class="o">(</span>2<span class="o">)</span>   <span class="p">;</span> S/X<span class="o">(</span>n<span class="o">)</span>
+</span></span><span class="line"><span class="cl">         ADD 1, <span class="o">(</span>2<span class="o">)</span>   <span class="p">;</span> S/X<span class="o">(</span>n<span class="o">)</span> + X<span class="o">(</span>n<span class="o">)</span>
+</span></span><span class="line"><span class="cl">         SA  1, -1    <span class="p">;</span> <span class="o">(</span>S/X<span class="o">(</span>n<span class="o">)</span> + X<span class="o">(</span>n<span class="o">))</span> / <span class="nv">2</span> <span class="o">=</span> X<span class="o">(</span>n+1<span class="o">)</span>
+</span></span><span class="line"><span class="cl">         RET
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 絶対値を計算する関数
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 入力: <span class="o">{</span>r2: 整数<span class="o">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> 出力: <span class="o">{</span>r2: 絶対値<span class="o">}</span>
+</span></span><span class="line"><span class="cl">ABS:     CMP 2, <span class="m">0</span>
+</span></span><span class="line"><span class="cl">         BNM ABS0
+</span></span><span class="line"><span class="cl">         XOR 2, X<span class="s2">&#34;FFFF
+</span></span></span><span class="line"><span class="cl"><span class="s2">         ADD 2, 1
+</span></span></span><span class="line"><span class="cl"><span class="s2">ABS0:    RET 
+</span></span></span><span class="line"><span class="cl"><span class="s2">END
+</span></span></span><span class="line"><span class="cl">$<span class="s2"> rm1asm sqrt -o sqrt.b
+</span></span></span></code></pre></div><p>　プログラムを実行してみましょう．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ ./m1sim
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   *** MICRO-1 SIMULATOR <span class="o">(</span>C-Ver. 1.0d<span class="o">)</span> <span class="o">[</span>Sep <span class="m">23</span> 2022<span class="o">]</span> ***
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&gt;&gt; load
+</span></span><span class="line"><span class="cl">LOAD
+</span></span><span class="line"><span class="cl">  FILE <span class="nv">NAME</span><span class="o">=</span>?MICROONE.o
+</span></span><span class="line"><span class="cl">  LOADING <span class="s1">&#39;MICROONE.o&#39;</span>
+</span></span><span class="line"><span class="cl"> LOADED TO CM
+</span></span><span class="line"><span class="cl">&gt;&gt; load       
+</span></span><span class="line"><span class="cl">LOAD
+</span></span><span class="line"><span class="cl">  FILE <span class="nv">NAME</span><span class="o">=</span>?sqrt.b
+</span></span><span class="line"><span class="cl">  LOADING <span class="s1">&#39;sqrt.b&#39;</span>
+</span></span><span class="line"><span class="cl"> LOADED TO MM
+</span></span><span class="line"><span class="cl">&gt;&gt; trace
+</span></span><span class="line"><span class="cl">TRACE
+</span></span><span class="line"><span class="cl">  T?device
+</span></span><span class="line"><span class="cl">   TD?set
+</span></span><span class="line"><span class="cl">   DEVICE ?pc
+</span></span><span class="line"><span class="cl">   DEVICE ?ir
+</span></span><span class="line"><span class="cl">   DEVICE ?flag
+</span></span><span class="line"><span class="cl">   DEVICE ?r0
+</span></span><span class="line"><span class="cl">   DEVICE ?r1
+</span></span><span class="line"><span class="cl">   DEVICE ?r2
+</span></span><span class="line"><span class="cl">   DEVICE ?r3
+</span></span><span class="line"><span class="cl">   DEVICE ?lbus
+</span></span><span class="line"><span class="cl">   DEVICE ?rbus
+</span></span><span class="line"><span class="cl">   DEVICE ?abus
+</span></span><span class="line"><span class="cl">   DEVICE ?sbus
+</span></span><span class="line"><span class="cl">   DEVICE ?.
+</span></span><span class="line"><span class="cl">   TD?.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  T?go
+</span></span><span class="line"><span class="cl"> <span class="nv">CMAR</span><span class="o">=</span>?101
+</span></span><span class="line"><span class="cl"> MAX <span class="nv">STEP</span><span class="o">=</span>?300
+</span></span><span class="line"><span class="cl">CMAR  PC   IR  ZNCOCT  R0   R1   R2   R3  LBUS RBUS ABUS SBUS 
+</span></span><span class="line"><span class="cl"><span class="m">102</span>  <span class="m">0000</span> <span class="m">0000</span> <span class="m">000010</span> <span class="m">0000</span> <span class="m">0000</span> <span class="m">0000</span> <span class="m">0000</span> <span class="m">0000</span> <span class="m">0040</span> <span class="m">0040</span> <span class="m">0040</span> 
+</span></span><span class="line"><span class="cl">～中略～
+</span></span><span class="line"><span class="cl">CMAR  PC   IR  ZNCOCT  R0   R1   R2   R3  LBUS RBUS ABUS SBUS 
+</span></span><span class="line"><span class="cl">0FD  000C EF00 <span class="m">000010</span> <span class="m">0007</span> <span class="m">0016</span> FFFD <span class="m">0005</span> <span class="m">0000</span> <span class="m">0000</span> <span class="m">0000</span> <span class="m">0000</span> 
+</span></span><span class="line"><span class="cl"> CPU HALTED !
+</span></span><span class="line"><span class="cl">  <span class="m">259</span> STEPS USED
+</span></span><span class="line"><span class="cl">  T?.
+</span></span><span class="line"><span class="cl">&gt;&gt; dump
+</span></span><span class="line"><span class="cl">DUMP
+</span></span><span class="line"><span class="cl">  D?mm
+</span></span><span class="line"><span class="cl">    START ADRS ?000C
+</span></span><span class="line"><span class="cl">    END   ADRS ?000F
+</span></span><span class="line"><span class="cl">000C:01E7
+</span></span><span class="line"><span class="cl">000D:0014
+</span></span><span class="line"><span class="cl">000E:0005
+</span></span><span class="line"><span class="cl">000F:0016
+</span></span><span class="line"><span class="cl">  D?.
+</span></span><span class="line"><span class="cl">&gt;&gt; end
+</span></span><span class="line"><span class="cl">&gt;&gt;   MICRO-1 TERMINATED
+</span></span></code></pre></div><p>　XN(アドレスが0x000Fの行)に487の大体の平方根22(0x0016)が格納されていますね．
+大大大成功です．</p>
+<h2 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　Rust製の言語処理系ライブラリ（logosとchumsky）で遊んでいたら，いつの間にかアセンブラを書いていた．
+何を言っているのか わからねーと思うが（以下略）</p>
+<p>　MICRO-1が書かれた書籍は絶版だし，このまま授業も無くなってしまったら悲しいですね．
+アセンブラはGitHubに置いておけばしばらくは残ると思うので，歴史的なアレコレとして誰か活用して下さい．</p>
+<p>　P.S. サンプルプログラムのライセンスが不明なので，本家からダウンロードできなくなったらどうしよう&hellip;</p>
+<p>おしまい</p>
+]]></content></item></channel></rss>

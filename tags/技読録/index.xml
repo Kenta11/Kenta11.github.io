@@ -1,5 +1,77 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>技読録 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/%E6%8A%80%E8%AA%AD%E9%8C%B2/</link><description>Recent content in 技読録 on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Fri, 30 May 2025 23:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/%E6%8A%80%E8%AA%AD%E9%8C%B2/index.xml" rel="self" type="application/rss+xml"/><item><title>「よりよくわかるプロジェクトマネジメント」を読んだ</title><link>https://Kenta11.github.io/posts/2025-05-30-reading-book/</link><pubDate>Fri, 30 May 2025 23:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2025-05-30-reading-book/</guid><description>&lt;p>プロジェクトマネジメント（以降、PM）が改めて分からなくなり、読んでみた本。
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>技読録 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/%E6%8A%80%E8%AA%AD%E9%8C%B2/</link><description>Recent content in 技読録 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Fri, 30 May 2025 23:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/%E6%8A%80%E8%AA%AD%E9%8C%B2/index.xml" rel="self" type="application/rss+xml"/><item><title>「よりよくわかるプロジェクトマネジメント」を読んだ</title><link>https://Kenta11.github.io/posts/2025-05-30-reading-book/</link><pubDate>Fri, 30 May 2025 23:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2025-05-30-reading-book/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>プロジェクトマネジメント（以降、PM）が改めて分からなくなり、読んでみた本。
 PM 初学者でも具体例で楽しく読めるような優しい本だった。
-科学技術に関係する学生や若手におすすめしたいが、今回に限ってはそれ以外のあらゆる人たちにもお勧めしたい。&lt;/p></description></item><item><title>「オブジェクト指向でなぜつくるのか 第2版」を読んだ</title><link>https://Kenta11.github.io/posts/2025-04-06-read-why-oop/</link><pubDate>Sun, 06 Apr 2025 10:30:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2025-04-06-read-why-oop/</guid><description>&lt;p>オブジェクト指向（以下、OO）って結局なんやねん、という疑問がふと湧いて購入。
+科学技術に関係する学生や若手におすすめしたいが、今回に限ってはそれ以外のあらゆる人たちにもお勧めしたい。</p>
+<p><a href="https://www.ohmsha.co.jp/book/9784274224249/" target="_blank" >よりよくわかるプロジェクトマネジメント</a></p>
+<p>私は就職してからPM教育をよく受けていたが、PM を自信をもって分かりますとは未だに言えない。
+PM の知識体系はあまりにも広大だし、そもそも多くのプロジェクトでは PM に関する活動を一人ですべてカバーする（できる）わけではない。
+それでも PM の全容はどんなものなのか、自分が注力すべき箇所はどこか、それをはっきりさせたいと最近切に感じている。</p>
+<p>本書は PM のテキストではあるのだが、ページの多くを占めているのが「佐藤さんのマイホームプロジェクト」だ。
+どんな家に住みたいのか、どこに家を建てるのか、工期は&hellip;といった、マイホームを立てる上での課題を考えながら、佐藤さんが家族や工務店の人たちと共に夢のマイホームを立てる &ldquo;プロジェクト&rdquo; を進めていく。</p>
+<p>そのマイホームプロジェクトを PM の知識体系に則って進めていく。
+とても具体的で身近な話題を扱いながら PM を学べるわけだ。</p>
+<p>最後の章ではよりフォーマルな PM の説明もしてくれている。これから PM を学ぶ人にとっては、抽象的な PM の話と佐藤さんのマイホームプロジェクトの橋渡しになってくれる構成だ。</p>
+]]></content></item><item><title>「オブジェクト指向でなぜつくるのか 第2版」を読んだ</title><link>https://Kenta11.github.io/posts/2025-04-06-read-why-oop/</link><pubDate>Sun, 06 Apr 2025 10:30:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2025-04-06-read-why-oop/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>オブジェクト指向（以下、OO）って結局なんやねん、という疑問がふと湧いて購入。
 後で気が付いたのだが、第3版が4年前に出版されていた。
-第2版までは Java を主な題材としていたが、最新版では Python や Ruby が扱われているらしい。&lt;/p></description></item><item><title>「ソフトウェア・テストの技法 第2版」を読んだ</title><link>https://Kenta11.github.io/posts/2025-03-01-reading-books-the-art-of-software-testing/</link><pubDate>Sat, 01 Mar 2025 13:25:52 +0900</pubDate><guid>https://Kenta11.github.io/posts/2025-03-01-reading-books-the-art-of-software-testing/</guid><description>&lt;p>「ソフトウェア・テストの技法 第2版」はその名前の通りソフトウェア・テストについて書かれた書籍だ。第1版は1980年、第2版は2006年の出版と、ソフトウェア業界的には非常に古い本であるが、未だに読まれているらしい。いわゆる古典的名著か。&lt;/p></description></item></channel></rss>
+第2版までは Java を主な題材としていたが、最新版では Python や Ruby が扱われているらしい。</p>
+<p><a href="https://bookplus.nikkei.com/atcl/catalog/11/P84650/" target="_blank" >オブジェクト指向でなぜつくるのか 第2版</a></p>
+<p><a href="https://bookplus.nikkei.com/atcl/catalog/21/S00180/" target="_blank" >オブジェクト指向でなぜつくるのか 第3版</a></p>
+<p>これまで C++ や Python などのオブジェクト指向プログラミング言語（以下、OOPL）に触れてきたが、そもそもこれらに共通する OO を、私は自分の言葉で説明できないなと気が付いた。</p>
+<ul>
+<li>OO の定義って誰が決めてるの？</li>
+<li>OOPL に必要な機能ってなに？</li>
+<li>数あるプログラミングパラダイムの中で、なぜ OO なの？</li>
+</ul>
+<p>などなど、色々と分かってないことがあったので、OO を再学習する取っ掛かりとして読んでみた。</p>
+<p>読んでみて上記の疑問はある程度解決されたと思う。</p>
+<p>OO の定義は、何か標準があるわけではないが、歴史的に醸成されてきたものらしい。
+Simula67 で生まれた OO の概念（現代ほど成熟してはいない？）が、アラン・ケイらによって洗練されて、Smalltalk で導入されたようだ。
+ここでの成功が現代の OOPL に繋がっているのだろう。</p>
+<p>現代の OOPL で共通する要素は、クラス、ポリモーフィズム、継承の3つだ<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。</p>
+<p>クラスはデータ型とそのデータ型に関する演算を定義するものである。
+OO 以前の言語でありがちな、意図しないデータの更新を防ぐことで、安全性や保守性を改善できる。</p>
+<p>ということが分かるような本書は、OO 初学者にとっては OO を俯瞰できる良書だと思う。
+より厳密に、具体的に、詳細に OO を知りたい、という人向けに、各章の末尾に参考文献が記載されているのも嬉しい。</p>
+<p>個人的な一番の収穫は GoF のデザインパターンを知れたことだった。
+個々のパターンはなんとなく知っていたが、ルーツがあるとは恥ずかしながら知らなかった。
+早速デザインパターンの本を購入したので、機会があれば紹介したい。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>個人的にはカプセル化、多態性、継承って言う。本書だけを読む分にはどちらで考えても差し支えなさそう。&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+]]></content></item><item><title>「ソフトウェア・テストの技法 第2版」を読んだ</title><link>https://Kenta11.github.io/posts/2025-03-01-reading-books-the-art-of-software-testing/</link><pubDate>Sat, 01 Mar 2025 13:25:52 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2025-03-01-reading-books-the-art-of-software-testing/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>「ソフトウェア・テストの技法 第2版」はその名前の通りソフトウェア・テストについて書かれた書籍だ。第1版は1980年、第2版は2006年の出版と、ソフトウェア業界的には非常に古い本であるが、未だに読まれているらしい。いわゆる古典的名著か。</p>
+<div class="amazlet-box" style="margin-bottom:0px;">
+    <div class="amazlet-image" style="float:left;margin:0px 12px 1px 0px;">
+        <a href="https://tatsu-zine.com/books/the-art-of-software-testing" name="amazletlink" target="_blank">
+            <img src="https://tatsu-zine.com/images/books/1044/cover_s.jpg" alt="ソフトウェア・テストの技法　第2版" title="ソフトウェア・テストの技法　第2版" style="border: none;" />
+        </a>
+    </div>
+    <div class="amazlet-info" style="line-height:120%;margin-bottom:10px">
+        <div class="amazlet-name" style="margin-bottom:10px;line-height:120%">
+            <a href="https://tatsu-zine.com/books/the-art-of-software-testing" name="amazletlink" target="_blank">ソフトウェア・テストの技法　第2版【電子書籍】</a>
+        </div>
+        <div class="amazlet-detail">Glenford J. Myers, Tom Badgett, Todd M. Thomas, Corey Sandler(著), 長尾真(監訳), 松尾正信(訳)<br />近代科学社<br />発行日: 2019-06-04<br />対応フォーマット: PDF<br /></div>
+        <div class="amazlet-sub-info" style="float:left;">
+            <div class="amazlet-link" style="margin-top:5px">
+                <a href="https://tatsu-zine.com/books/the-art-of-software-testing" name="amazletlink" target="_blank">詳細を見る</a>
+            </div>
+        </div>
+    </div>
+    <div class="amazlet-footer" style="clear:left"></div>
+</div>
+<p>私は大学で情報工学を学んで、就職後はソフトウェア開発に関わってきた。そんな中、ソフトウェア・テストのみを取り上げた書籍を読んだことがあまりなかった<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。テストフレームワークや CI/CD は頻繁に関する話題はよく目にするが、ソフトウェア・テストを詳説する専門書はあまり見かけない気がする。本著が名著故に競合が現れないのか、それともソフトウェア・テストが比較的興味を持たれにくい領域だからだろうか。</p>
+<p>本著は9章構成であるが、4章まで読んで中断した。そこまで読むだけでも有益だったし、もう一度読み直したいと思った。今の段階でも十分に良い書籍だと思ったので、読んだところまで紹介する。</p>
+<p>2章「プログラム・テストの心理学と経済学」はとても教訓に満ちた内容だ。ソフトウェア・テストでは得てして可能な限りの入出力を検証しがちだが、限られた時間的、人員的、資金的リソースの中で可能なテストは限られている。そうした制約の中で、最小のコストで最大の効果を得るためのテストをする意義が述べられている。もうちょっと若い時に読みたかった。</p>
+<p>4章「テスト・ケースの設計」はどんなことをどんな風にテストするかを解説している。テスト対象を分析する基本的な手法（原因-結果グラフ、限界値分析等）を、具体的な事例を交えながら説明している。この章は個人的に難しく感じており、躓いてしまった。せっかく具体例を挙げているので、読み直して分析をなぞりながら理解したいと思っている。これは宿題だ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>「テスト駆動開発による組み込みプログラミング」くらいだろうか&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+]]></content></item></channel></rss>

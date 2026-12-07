@@ -1,7 +1,136 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>もくもく会 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/%E3%82%82%E3%81%8F%E3%82%82%E3%81%8F%E4%BC%9A/</link><description>Recent content in もくもく会 on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sat, 25 Apr 2020 09:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/%E3%82%82%E3%81%8F%E3%82%82%E3%81%8F%E4%BC%9A/index.xml" rel="self" type="application/rss+xml"/><item><title>研究室でもくもく会をした</title><link>https://Kenta11.github.io/posts/2020-04-25-mokumoku-jp/</link><pubDate>Sat, 25 Apr 2020 09:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2020-04-25-mokumoku-jp/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>先月の話ですが，大学を卒業する直前に研究室の新入生向けのもくもく会をしました．
-もくもく会をした理由はいくつかあるのですが，特に (1) 研究室の開発環境に慣れること，(2) 計算機アーキテクチャの楽しさを感じられること，を目的に開催しました．&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>もくもく会 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/%E3%82%82%E3%81%8F%E3%82%82%E3%81%8F%E4%BC%9A/</link><description>Recent content in もくもく会 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Sat, 25 Apr 2020 09:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/%E3%82%82%E3%81%8F%E3%82%82%E3%81%8F%E4%BC%9A/index.xml" rel="self" type="application/rss+xml"/><item><title>研究室でもくもく会をした</title><link>https://Kenta11.github.io/posts/2020-04-25-mokumoku-jp/</link><pubDate>Sat, 25 Apr 2020 09:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2020-04-25-mokumoku-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>先月の話ですが，大学を卒業する直前に研究室の新入生向けのもくもく会をしました．
+もくもく会をした理由はいくつかあるのですが，特に (1) 研究室の開発環境に慣れること，(2) 計算機アーキテクチャの楽しさを感じられること，を目的に開催しました．</p>
+<p>(1)の理由はもちろん研究室生活において大事なことだからです．
+もくもく会を通して一日も早く開発環境に慣れてもらえれば，今後，研究に直接関係ない部分で時間を浪費しなくてよくなるでしょう．</p>
+<p>ただし慣れるといっても無理にやるのは精神的に負担でしょうから，楽しみながら自然と身につけられるようにしたい．
+そこで(2)の目的もセットにしてもくもく会の内容を考えたわけです．
+研究室に配属された学生はしばしば，講義と研究のレベルの違いにつまづいて凹んでしまいます<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>．
+そこでこの会では，講義内容と研究テーマの橋渡しになるような題材を選んでみました．
+私が感じた計算機アーキテクチャの面白さ，奥深さを少しでも共有したいと考えていました．</p>
+<h2 id="もくもく会の内容">もくもく会の内容<a href="#%e3%82%82%e3%81%8f%e3%82%82%e3%81%8f%e4%bc%9a%e3%81%ae%e5%86%85%e5%ae%b9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>もくもく会の題材にはコンパイラとFPGAを選択しました<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>．
+コンパイラはC言語コンパイラの作成を，FPGAはマンデルブロ集合表示器の開発をテーマとしました．
+どちらも以前，私が取り組んだことがあり，学部生にとって程よい難易度だと感じたことが理由です．</p>
+<h3 id="タイムテーブル">タイムテーブル<a href="#%e3%82%bf%e3%82%a4%e3%83%a0%e3%83%86%e3%83%bc%e3%83%96%e3%83%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li>13:00-13:10 オープニング
+<ul>
+<li>もくもく会についての説明とテーマの概説</li>
+</ul>
+</li>
+<li>13:10-13:20 参加者のテーマ選択
+<ul>
+<li>コンパイラとFPGAのどちらを選択するか決めてもらう</li>
+<li>持ち込み企画もOKとしましたが，みなさんがコンパイラかFPGAを選択</li>
+</ul>
+</li>
+<li>13:20-17:00 もくもくタイム
+<ul>
+<li>手を動かす時間</li>
+<li>いつでも質問OK
+<ul>
+<li>口頭とSlackの両方で対応</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>17:00-18:00 成果報告会
+<ul>
+<li>数分のスライドで取り組んだ内容について報告</li>
+<li>今後，研究室内外で発表があるはずなので，その予行練習がてらやってみました</li>
+</ul>
+</li>
+</ul>
+<h3 id="用意したテーマ">用意したテーマ<a href="#%e7%94%a8%e6%84%8f%e3%81%97%e3%81%9f%e3%83%86%e3%83%bc%e3%83%9e" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<h4 id="c言語コンパイラ作成コース">C言語コンパイラ作成コース<a href="#c%e8%a8%80%e8%aa%9e%e3%82%b3%e3%83%b3%e3%83%91%e3%82%a4%e3%83%a9%e4%bd%9c%e6%88%90%e3%82%b3%e3%83%bc%e3%82%b9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h4>
+<p>『低レイヤを知りたい人のためのCコンパイラ作成入門』を読みながら，C言語コンパイラを開発するコースです．
+ほとんどの学部生は講義でC言語とコンパイラについて学んでおり，また研究室環境にしっかり触れられる内容であるため，会にぴったりの内容です．
+始めは電卓程度の機能しかないプログラムを作るのですが，ページを読み進めるうちにC言語の文法を<strong>だんだんと</strong>コンパイルできるようになります．
+この体験は感動ものです．
+今回の会は非常に短期間でかつ参加者にとって不慣れな環境なためどこまで進めるか不安でしたが，みなさん中々のスピードで取り組んでくれました<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>．</p>
+<h4 id="fpgaで作るマンデルブロ集合表示器コース">FPGAで作るマンデルブロ集合表示器コース<a href="#fpga%e3%81%a7%e4%bd%9c%e3%82%8b%e3%83%9e%e3%83%b3%e3%83%87%e3%83%ab%e3%83%96%e3%83%ad%e9%9b%86%e5%90%88%e8%a1%a8%e7%a4%ba%e5%99%a8%e3%82%b3%e3%83%bc%e3%82%b9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h4>
+<p>Basys3ボードを使ってマンデルブロ集合を表示するための回路を開発するコースです．
+FPGAマガジン No.15より，『高位合成ツールVivado HLSを使ってC言語でFPGAを開発しよう！』の内容を参考にしました．
+といっても画像データをモニタに表示する回路は私が開発したので（これも含めたら絶対に時間内に終わらない），テーマ選択者はVivado HLSでひたすら計算結果をバッファに書き込む回路を開発することとしました．
+C言語で開発できるので取り組みやすそうですし，何よりディジタル回路で画像を描画するのは貴重な体験になるはずです．</p>
+<h2 id="やってみて">やってみて<a href="#%e3%82%84%e3%81%a3%e3%81%a6%e3%81%bf%e3%81%a6" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>はじめてもくもく会を開催してみて，計画の杜撰さがいくつか出ました．
+とりわけて杜撰だったのは，参加者のサポートと難度の設定です．</p>
+<p>会を計画した当時(2020年2月末)，既にCOVID-19が流行の兆しを見せていたため，3月の予定を取りやめてもくもく会を研究室内でひっそりやろうと考えました．
+ところが同期は就職のために引っ越していたのと急な計画だったため，会の運営は私だけとなりました．
+研究室環境に慣れない参加者は当然，困り事や質問が出てくるわけです．
+会を始める前は私も何か取り組もうと考えていましたが，サポートに全力を注ぐこととなりました．
+参加者にとって十分なサポートが出来なかったと反省しています．</p>
+<p>FPGAのコースはちょっと難易度が高かったです．
+というのも学部生は講義でそれほどFPGAに触れません．
+さらにFPGAを使う講義は会の一年前に履修していたので，HDLの文法やVivadoの使い方を忘れていても無理もありません．
+そこで当初の予定を変更し，前段階としてHDLで論理回路と順序回路を復習し，次にVivado HLSで簡単な電卓を作ることとしました．
+ですがブロック図の説明やテストベンチの作り方をレクチャーしたり，回路の合成を待っている内に時間切れとなりました．
+予定していたものを全く作れなかったというのは，参加者にとってがっかりだったのではないでしょうか．</p>
+<p>唯一良かったことは，参加してくれた学生が積極的に<strong>もくもくと</strong>テーマに挑んでいたことです．
+コンパイラ班はものの数時間で研究室環境にも慣れ，コンパイラの核となる考え方を実践的に学べたようです．
+FPGA班は講義でディジタル回路の復習ができ，さらに講義で触れない高位合成にチャレンジできました．
+学生にとって一歩進んだ挑戦，成長，学びができたのではと思います．
+これは非常に小さい一歩かもしれませんが，ここで感じた楽しさや感動が少しでも将来の研究室生活に寄与できたのなら，会の目的は十分に達成できたものと思います．</p>
+<p>今後このような会を催すときは，まず仲間を集めようと思います．
+人が少ないととにかく忙しいですし，参加者にとってよりよい催しにするには私一人の考えだけでは非力過ぎます．
+（仲間の大切さを知る会でもありました&hellip;）</p>
+<p>もくもく会をすることそのものは良いことだと感じたので，この記事を読んで会を開催したり参加しようと思う方が増えたら嬉しいです．</p>
+<h2 id="リンク">リンク<a href="#%e3%83%aa%e3%83%b3%e3%82%af" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<ol>
+<li>Rui Ueyama, &ldquo;低レイヤを知りたい人のためのCコンパイラ作成入門&rdquo;, <a href="https://www.sigbus.info/compilerbook" target="_blank" >https://www.sigbus.info/compilerbook</a> .</li>
+<li>横溝 憲治, &ldquo;【これからはCでFPGA開発！】もっとも簡単な加算回路からマンデルブロ集合の演算回路まで 高位合成ツールVivado HLSを使ってC言語でFPGAを開発しよう！&rdquo;, FPGAマガジン, No.15, <a href="http://www.kumikomi.net/fpga/contents/0015.php" target="_blank" >http://www.kumikomi.net/fpga/contents/0015.php</a> .</li>
+</ol>
+<h2 id="注釈">注釈<a href="#%e6%b3%a8%e9%87%88" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>数年程度の経験ですが，これはどんな研究室でもいるように思います．&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>本当はもういくつかあったのですが，運営スタッフが私だけだったので，なんとか学生をサポート出来るように二つに絞りました&hellip;&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>みんな大体Step4くらいまで行ったような&hellip;私としてはみなさん上出来だと思ったのですが，楽しかったのかは怖くて聞けませんでした&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+]]></content></item></channel></rss>

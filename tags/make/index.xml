@@ -1,34 +1,659 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Make on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/make/</link><description>Recent content in Make on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sun, 23 Jun 2019 22:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/make/index.xml" rel="self" type="application/rss+xml"/><item><title>Using Vivado HLS with vivado_hls_create_project</title><link>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-en/</link><pubDate>Sun, 23 Jun 2019 22:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-en/</guid><description>&lt;h2 id="introduction">Introduction&lt;a href="#introduction" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>vivado_hls_create_project is a tool for using Vivado HLS on command line.
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Make on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/make/</link><description>Recent content in Make on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Sun, 23 Jun 2019 22:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/make/index.xml" rel="self" type="application/rss+xml"/><item><title>Using Vivado HLS with vivado_hls_create_project</title><link>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-en/</link><pubDate>Sun, 23 Jun 2019 22:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-en/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="introduction">Introduction<a href="#introduction" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>vivado_hls_create_project is a tool for using Vivado HLS on command line.
 Specifically, it generates Makefile and tcl scripts for using Vivado HLS only with make command.
-Let&amp;rsquo;s use it to create a simple IP!&lt;/p></description></item><item><title>vivado_hls_create_projectでVivado HLSを使う</title><link>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-jp/</link><pubDate>Sun, 23 Jun 2019 22:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-jp/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>vivado_hls_create_projectはコマンドラインでVivado HLSを使うためのツールです．
+Let&rsquo;s use it to create a simple IP!</p>
+<h2 id="generating-makefile-and-tcl-scripts">Generating Makefile and tcl scripts<a href="#generating-makefile-and-tcl-scripts" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>Let&rsquo;s create an adder module for Zybo Z7-20.
+Command <code>list</code> shows FPGAs to which vivado_hls_create_project deals with.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project list
+</span></span><span class="line"><span class="cl">Board               Part
+</span></span><span class="line"><span class="cl">--------------------------------------------------
+</span></span><span class="line"><span class="cl">Alpha-Data          xc7vx690tffg1157-2
+</span></span><span class="line"><span class="cl">KU_Alphadata        xcku060-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_ZedBoard     xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_AC701        xc7a200tfbg676-2
+</span></span><span class="line"><span class="cl">Xilinx_KC705        xc7k325tffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_KCU105       xcku040-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU116       xcku5p-ffvb676-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU1500      xcku115-flvb2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VC707        xc7vx485tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VC709        xc7vx690tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VCU108       xcvu095-ffva2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU110       xcvu190-flgc2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU118       xcvu9p-flga2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU1525      xcvu9p-fsgd2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_ZC702        xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_ZC706        xc7z045ffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_ZCU102       xczu9eg-ffvb1156-2-i
+</span></span><span class="line"><span class="cl">Xilinx_ZCU106       xczu7ev-ffvc1156-2-i-es2
+</span></span><span class="line"><span class="cl">Xilinx_A-U200       xcu200-fsgd2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_A-U250       xcu250-figd2104-2L-e
+</span></span><span class="line"><span class="cl">Basys3              xc7a35t1cpg236-1
+</span></span><span class="line"><span class="cl">Genesys2            xc7k325t2ffg900c-1
+</span></span><span class="line"><span class="cl">Zybo                xc7z010clg400-1
+</span></span><span class="line"><span class="cl">Zybo_Z7_10          xc7z010clg400-1
+</span></span><span class="line"><span class="cl">Zybo_Z7_20          xc7z020clg400-1
+</span></span></code></pre></div><p>If you can&rsquo;t find FPGAs you want to use, add a board name and etc. to <code>/path/to/Vivado/201x.x/common/config/VivadoHls_boards.xml</code>.</p>
+<p>Command <code>create</code> creates Makefile and tcl scripts.
+Option <code>-b</code> specifies board name, and last string <code>adder</code> specifies project name.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project create -b Zybo_Z7_20 adder
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/include
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/src
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/test/include
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/test/src
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/script
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:49<span class="o">]</span> generate Makefile
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:64<span class="o">]</span> generate tcl scripts
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 deviceinfo:35<span class="o">]</span> Part of Zybo_Z7_20 found -&gt; xc7z020clg400-1
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:111<span class="o">]</span> generate directives.tcl
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:116<span class="o">]</span> generate .gitignore
+</span></span><span class="line"><span class="cl">$ tree adder
+</span></span><span class="line"><span class="cl">adder
+</span></span><span class="line"><span class="cl">├── Makefile
+</span></span><span class="line"><span class="cl">├── directives.tcl
+</span></span><span class="line"><span class="cl">├── include
+</span></span><span class="line"><span class="cl">├── script
+</span></span><span class="line"><span class="cl">│   ├── cosim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csynth.tcl
+</span></span><span class="line"><span class="cl">│   ├── export.tcl
+</span></span><span class="line"><span class="cl">│   └── init.tcl
+</span></span><span class="line"><span class="cl">├── src
+</span></span><span class="line"><span class="cl">└── <span class="nb">test</span>
+</span></span><span class="line"><span class="cl">    ├── include
+</span></span><span class="line"><span class="cl">    └── src
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">6</span> directories, <span class="m">7</span> files
+</span></span></code></pre></div><p>include/ is a directory for header and src/ is for C++ files.
+test/ is for test codes.</p>
+<h2 id="c-simulation">C simulation<a href="#c-simulation" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>Write source code of adder module.</p>
+<ul>
+<li>include/adder.hpp</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#ifndef _ADDER_HPP_
+</span></span></span><span class="line"><span class="cl"><span class="cp">#define _ADDER_HPP_
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">adder</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">sum</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#endif </span><span class="c1">// _ADDER_HPP_
+</span></span></span></code></pre></div><ul>
+<li>src/adder.cpp</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;adder.hpp&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">adder</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">sum</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">*</span><span class="n">sum</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Also write test bench .</p>
+<ul>
+<li>test/src/test_adder.cpp</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;adder.hpp&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;cassert&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">sum</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">b</span> <span class="o">=</span> <span class="mi">24</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">adder</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">sum</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">assert</span><span class="p">(</span><span class="n">sum</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>C simulation is executed by using <code>make csim</code>.</p>
+<h2 id="building-ip">Building IP<a href="#building-ip" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>If test is passed, build adder.
+IP is exported by using <code>make export</code>.
+Check the IP on Vivado!</p>
+<p><img src="/posts/2019-06-23-vivado_hls_create_project-en/ip.png" alt="Adder IP" title="Adder IP"></p>
+<h2 id="version-management-using-git">Version management using git<a href="#version-management-using-git" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>There is a .gitignore in the project.
+It ignores a product.
+So you can manage source codes, Makefile and tcl scripts with git.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git init
+</span></span><span class="line"><span class="cl">Initialized empty Git repository in /xxx/xxx/adder/.git/
+</span></span><span class="line"><span class="cl">$ git status
+</span></span><span class="line"><span class="cl">On branch master
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">No commits yet
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Untracked files:
+</span></span><span class="line"><span class="cl">  <span class="o">(</span>use <span class="s2">&#34;git add &lt;file&gt;...&#34;</span> to include in what will be committed<span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        .gitignore
+</span></span><span class="line"><span class="cl">        Makefile
+</span></span><span class="line"><span class="cl">        directives.tcl
+</span></span><span class="line"><span class="cl">        include/
+</span></span><span class="line"><span class="cl">        script/
+</span></span><span class="line"><span class="cl">        src/
+</span></span><span class="line"><span class="cl">        test/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">nothing added to commit but untracked files present <span class="o">(</span>use <span class="s2">&#34;git add&#34;</span> to track<span class="o">)</span>
+</span></span></code></pre></div><h2 id="conclusion">Conclusion<a href="#conclusion" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>If you find out bugs or problems, send me a message to <a href="https://twitter.com/isKenta14" target="_blank" >my twitter</a>.</p>
+]]></content></item><item><title>vivado_hls_create_projectでVivado HLSを使う</title><link>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-jp/</link><pubDate>Sun, 23 Jun 2019 22:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>vivado_hls_create_projectはコマンドラインでVivado HLSを使うためのツールです．
 具体的には，makeコマンドだけでVivado HLSを使うためのMakefileとtclスクリプトを生成します．
-これを使って簡単なIPを作ってみましょう．&lt;/p></description></item><item><title>vivado_hls_create_project ver.3.0.0へのアップデート</title><link>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project_v3-jp/</link><pubDate>Sun, 23 Jun 2019 20:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project_v3-jp/</guid><description>&lt;p>vivado_hls_create_projectを大改修しました．変更点は以下の通りです．&lt;/p>
-&lt;ul>
-&lt;li>pipでインストールできるように&lt;/li>
-&lt;li>settings.*の廃止&lt;/li>
-&lt;li>オプション名&lt;/li>
-&lt;/ul>
-&lt;p>またリファクタリングを行い，バグの修正しました．
-修正したバグは以下の通りです．&lt;/p></description></item><item><title>vivado_hls_create_project(v2.0)へのアップデート</title><link>https://Kenta11.github.io/posts/2019-04-07-vivado_hls_create_project_v2-jp/</link><pubDate>Sun, 07 Apr 2019 21:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-04-07-vivado_hls_create_project_v2-jp/</guid><description>&lt;p>&lt;a href="https://github.com/Kenta11/vivado_hls_create_project">vivado_hls_create_project&lt;/a>にオプション機能を追加しすぎて使いづらくなったので，大幅な改修をしました．
+これを使って簡単なIPを作ってみましょう．</p>
+<h2 id="makefileとtclスクリプトを生成">Makefileとtclスクリプトを生成<a href="#makefile%e3%81%a8tcl%e3%82%b9%e3%82%af%e3%83%aa%e3%83%97%e3%83%88%e3%82%92%e7%94%9f%e6%88%90" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>Zybo Z7-20向けに加算モジュールを作ってみましょう．
+vivado_hls_create_projectが扱えるFPGAは<code>list</code>コマンドで確認できます．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project list
+</span></span><span class="line"><span class="cl">Board               Part
+</span></span><span class="line"><span class="cl">--------------------------------------------------
+</span></span><span class="line"><span class="cl">Alpha-Data          xc7vx690tffg1157-2
+</span></span><span class="line"><span class="cl">KU_Alphadata        xcku060-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_ZedBoard     xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_AC701        xc7a200tfbg676-2
+</span></span><span class="line"><span class="cl">Xilinx_KC705        xc7k325tffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_KCU105       xcku040-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU116       xcku5p-ffvb676-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU1500      xcku115-flvb2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VC707        xc7vx485tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VC709        xc7vx690tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VCU108       xcvu095-ffva2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU110       xcvu190-flgc2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU118       xcvu9p-flga2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU1525      xcvu9p-fsgd2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_ZC702        xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_ZC706        xc7z045ffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_ZCU102       xczu9eg-ffvb1156-2-i
+</span></span><span class="line"><span class="cl">Xilinx_ZCU106       xczu7ev-ffvc1156-2-i-es2
+</span></span><span class="line"><span class="cl">Xilinx_A-U200       xcu200-fsgd2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_A-U250       xcu250-figd2104-2L-e
+</span></span><span class="line"><span class="cl">Basys3              xc7a35t1cpg236-1
+</span></span><span class="line"><span class="cl">Genesys2            xc7k325t2ffg900c-1
+</span></span><span class="line"><span class="cl">Zybo                xc7z010clg400-1
+</span></span><span class="line"><span class="cl">Zybo_Z7_10          xc7z010clg400-1
+</span></span><span class="line"><span class="cl">Zybo_Z7_20          xc7z020clg400-1
+</span></span></code></pre></div><p>ここに使いたいFPGAが無い場合は，<code>/path/to/Vivado/201x.x/common/config/VivadoHls_boards.xml</code>にボード名等を追加して下さい．</p>
+<p><code>create</code>コマンドでMakefileとtclスクリプトを生成できます．
+<code>-b</code>オプションはボード名を，最後の<code>adder</code>はプロジェクト名を指定します．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project create -b Zybo_Z7_20 adder
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/include
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/src
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/test/include
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/test/src
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:45<span class="o">]</span> generate adder/script
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:49<span class="o">]</span> generate Makefile
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:64<span class="o">]</span> generate tcl scripts
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 deviceinfo:35<span class="o">]</span> Part of Zybo_Z7_20 found -&gt; xc7z020clg400-1
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:111<span class="o">]</span> generate directives.tcl
+</span></span><span class="line"><span class="cl"><span class="o">[</span>I <span class="m">190623</span> 20:21:41 generator:116<span class="o">]</span> generate .gitignore
+</span></span><span class="line"><span class="cl">$ tree adder
+</span></span><span class="line"><span class="cl">adder
+</span></span><span class="line"><span class="cl">├── Makefile
+</span></span><span class="line"><span class="cl">├── directives.tcl
+</span></span><span class="line"><span class="cl">├── include
+</span></span><span class="line"><span class="cl">├── script
+</span></span><span class="line"><span class="cl">│   ├── cosim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csynth.tcl
+</span></span><span class="line"><span class="cl">│   ├── export.tcl
+</span></span><span class="line"><span class="cl">│   └── init.tcl
+</span></span><span class="line"><span class="cl">├── src
+</span></span><span class="line"><span class="cl">└── <span class="nb">test</span>
+</span></span><span class="line"><span class="cl">    ├── include
+</span></span><span class="line"><span class="cl">    └── src
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">6</span> directories, <span class="m">7</span> files
+</span></span></code></pre></div><p>include/はヘッダ，src/はC++ファイルを置くディレクトリです．
+test/はテストコードを置くディレクトリです．</p>
+<h2 id="cシミュレーション">Cシミュレーション<a href="#c%e3%82%b7%e3%83%9f%e3%83%a5%e3%83%ac%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>加算モジュールのソースコードを書きます．</p>
+<ul>
+<li>include/adder.hpp</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#ifndef _ADDER_HPP_
+</span></span></span><span class="line"><span class="cl"><span class="cp">#define _ADDER_HPP_
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">adder</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">sum</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#endif </span><span class="c1">// _ADDER_HPP_
+</span></span></span></code></pre></div><ul>
+<li>src/adder.cpp</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;adder.hpp&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">adder</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">sum</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">*</span><span class="n">sum</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>テストベンチも書きましょう．</p>
+<ul>
+<li>test/src/test_adder.cpp</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;adder.hpp&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;cassert&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">sum</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">b</span> <span class="o">=</span> <span class="mi">24</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">adder</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">sum</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">assert</span><span class="p">(</span><span class="n">sum</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p><code>make csim</code>でCシミュレーションを実行できます．</p>
+<h2 id="ipをビルド">IPをビルド<a href="#ip%e3%82%92%e3%83%93%e3%83%ab%e3%83%89" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>テストが通ったら，加算器をビルドしましょう．
+<code>make export</code>でIPが出力されます．
+Vivadoで確認してみましょう！</p>
+<p><img src="../2019-06-23-vivado_hls_create_project-en/ip.png" alt="加算器IP" title="加算器IP"></p>
+<h2 id="gitでバージョン管理">gitでバージョン管理<a href="#git%e3%81%a7%e3%83%90%e3%83%bc%e3%82%b8%e3%83%a7%e3%83%b3%e7%ae%a1%e7%90%86" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>プロジェクトには.gitignoreがあるはずです．
+生成物を無視するように設定されているので，gitでソースコードとMakefile，tclスクリプトを管理できます．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git init
+</span></span><span class="line"><span class="cl">Initialized empty Git repository in /xxx/xxx/adder/.git/
+</span></span><span class="line"><span class="cl">$ git status
+</span></span><span class="line"><span class="cl">On branch master
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">No commits yet
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Untracked files:
+</span></span><span class="line"><span class="cl">  <span class="o">(</span>use <span class="s2">&#34;git add &lt;file&gt;...&#34;</span> to include in what will be committed<span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        .gitignore
+</span></span><span class="line"><span class="cl">        Makefile
+</span></span><span class="line"><span class="cl">        directives.tcl
+</span></span><span class="line"><span class="cl">        include/
+</span></span><span class="line"><span class="cl">        script/
+</span></span><span class="line"><span class="cl">        src/
+</span></span><span class="line"><span class="cl">        test/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">nothing added to commit but untracked files present <span class="o">(</span>use <span class="s2">&#34;git add&#34;</span> to track<span class="o">)</span>
+</span></span></code></pre></div><h2 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>バグや問題がありましたら，<a href="https://twitter.com/isKenta14" target="_blank" >私のtwitterアカウント</a>まで．</p>
+]]></content></item><item><title>vivado_hls_create_project ver.3.0.0へのアップデート</title><link>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project_v3-jp/</link><pubDate>Sun, 23 Jun 2019 20:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-06-23-vivado_hls_create_project_v3-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>vivado_hls_create_projectを大改修しました．変更点は以下の通りです．</p>
+<ul>
+<li>pipでインストールできるように</li>
+<li>settings.*の廃止</li>
+<li>オプション名</li>
+</ul>
+<p>またリファクタリングを行い，バグの修正しました．
+修正したバグは以下の通りです．</p>
+<ul>
+<li>compiler_arg, linker_argで先頭がハイフンの引数を渡した場合にプロジェクトが作成されない</li>
+</ul>
+<h2 id="pipでのインストール">pipでのインストール<a href="#pip%e3%81%a7%e3%81%ae%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>vivado_hls_create_projectはpipでインストールできるようになりました．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/Kenta11/vivado_hls_create_project
+</span></span><span class="line"><span class="cl">$ sudo pip install vivado_hls_create_project
+</span></span><span class="line"><span class="cl">$ vivado_hls_create_project -h
+</span></span><span class="line"><span class="cl">Usage: vivado_hls_create_project <span class="o">[</span>-h<span class="p">|</span>--help<span class="o">]</span> &lt;command&gt; <span class="o">[</span>&lt;args&gt;<span class="o">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Makefile and tcl scripts generator <span class="k">for</span> Vivado HLS
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;command&gt;:
+</span></span><span class="line"><span class="cl">    list         list usable boards
+</span></span><span class="line"><span class="cl">    create       create Makefile and tcl scripts
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">optional arguments:
+</span></span><span class="line"><span class="cl">  -h, --help     show this <span class="nb">help</span> message and <span class="nb">exit</span>
+</span></span></code></pre></div><h2 id="settingsの廃止">settings.*の廃止<a href="#settings%e3%81%ae%e5%bb%83%e6%ad%a2" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>settings.*を廃止しました．.bashrc等に書いたsourceコマンドは削除することを推奨します．</p>
+<h2 id="オプション名">オプション名<a href="#%e3%82%aa%e3%83%97%e3%82%b7%e3%83%a7%e3%83%b3%e5%90%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p><code>vivado_hls_create_project create</code>のオプション名を一部変更しました．変更されたのは以下の2つです．</p>
+<ul>
+<li>compiler_arg -&gt; compiler_argument</li>
+<li>linker_arg -&gt; linker_argument</li>
+</ul>
+]]></content></item><item><title>vivado_hls_create_project(v2.0)へのアップデート</title><link>https://Kenta11.github.io/posts/2019-04-07-vivado_hls_create_project_v2-jp/</link><pubDate>Sun, 07 Apr 2019 21:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-04-07-vivado_hls_create_project_v2-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p><a href="https://github.com/Kenta11/vivado_hls_create_project" target="_blank" >vivado_hls_create_project</a>にオプション機能を追加しすぎて使いづらくなったので，大幅な改修をしました．
 破壊的更新をし，gitのようにサブコマンドで使う機能を選択できるようにしました．
-といっても機能は&lt;code>list&lt;/code>と&lt;code>create&lt;/code>の2つだけです．
+といっても機能は<code>list</code>と<code>create</code>の2つだけです．
 そしてプロジェクトのディレクトリをはじめから作るようにも変更しました．
-簡単な使い方は&lt;a href="https://github.com/Kenta11/vivado_hls_create_project/README.md">README&lt;/a>を見ていただければ分かると思いますが，そちらで説明していないオプションをこっちで解説したいと思います．&lt;/p></description></item><item><title>makeコマンドでVivado HLSを使う</title><link>https://Kenta11.github.io/posts/2019-02-10-make-for-vivado-hls/</link><pubDate>Tue, 12 Feb 2019 07:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-02-10-make-for-vivado-hls/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>私がVivado HLSでIPを作っているときに使う機能はほとんど限られている．
+簡単な使い方は<a href="https://github.com/Kenta11/vivado_hls_create_project/README.md" target="_blank" >README</a>を見ていただければ分かると思いますが，そちらで説明していないオプションをこっちで解説したいと思います．</p>
+<p><code>create</code>コマンドのヘルプを見ると，以下の内容が表示されます．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project create --help
+</span></span><span class="line"><span class="cl">usage: vivado_hls_create_project create <span class="o">[</span>-h<span class="o">]</span> <span class="o">[</span>-s SOLUTION<span class="o">]</span> <span class="o">[</span>-c CLOCK<span class="o">]</span> <span class="o">[</span>--template<span class="o">]</span> <span class="o">[</span>--compiler_arg COMPILER_ARG<span class="o">]</span> <span class="o">[</span>--linker_arg LINKER_ARG<span class="o">]</span> -b BOARD project_name
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">positional arguments:
+</span></span><span class="line"><span class="cl">  project_name
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">optional arguments:
+</span></span><span class="line"><span class="cl">  -h, --help            show this <span class="nb">help</span> message and <span class="nb">exit</span>
+</span></span><span class="line"><span class="cl">  -s SOLUTION, --solution SOLUTION
+</span></span><span class="line"><span class="cl">                        Solution name
+</span></span><span class="line"><span class="cl">  -c CLOCK, --clock CLOCK                        Clock frequency of module
+</span></span><span class="line"><span class="cl">  --template            Option <span class="k">for</span> C++ template <span class="nb">source</span> code generation
+</span></span><span class="line"><span class="cl">  --compiler_arg COMPILER_ARG
+</span></span><span class="line"><span class="cl">                        Arguments <span class="k">for</span> compiler
+</span></span><span class="line"><span class="cl">  --linker_arg LINKER_ARG
+</span></span><span class="line"><span class="cl">                        Arguments <span class="k">for</span> linker
+</span></span><span class="line"><span class="cl">  -b BOARD, --board BOARD
+</span></span><span class="line"><span class="cl">                        Board name
+</span></span></code></pre></div><p><code>-s</code>，<code>-c</code>はソリューションの設定に使用します．
+<code>-s</code>はソリューション名を指定します．デフォルトではボード名と同じになります．
+<code>-c</code>はモジュールのクロック周期を指定します．デフォルトでは100MHzです．<code>-c 125MHz</code>や<code>-c 2.0ns</code>というようにクロック周期を指定すると，tclスクリプトに反映されます．</p>
+<p><code>--template</code>はC++のソースコードを自動で生成するオプションです．
+イチからプロジェクトを作る際に便利です．</p>
+<p>Cシミュレーションに外部のライブラリを使う際は<code>--compiler_arg</code>と<code>--linker_arg</code>を使うことになると思います．
+<code>--compiler_arg</code>はCシミュレーションのコンパイラ用の引数です．<code>src/</code>と<code>test/src</code>以下のコードをコンパイルする際に適用されます．
+<code>--linker_arg</code>はCシミュレーションのリンク用の引数です．リンクの際に適用されます．</p>
+<p>ZedBoard用にsampleというプロジェクトを作る場合は，以下のようにコマンドを実行して下さい．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project create sample -b Xilinx_ZedBoard
+</span></span><span class="line"><span class="cl">INFO: Generating directory sample
+</span></span><span class="line"><span class="cl">INFO: Generating directory sample/include
+</span></span><span class="line"><span class="cl">INFO: Generating directory sample/src
+</span></span><span class="line"><span class="cl">INFO: Generating directory sample/test/include
+</span></span><span class="line"><span class="cl">INFO: Generating directory sample/test/src
+</span></span><span class="line"><span class="cl">INFO: Generating directory sample/script
+</span></span><span class="line"><span class="cl">INFO: Generating Makefile
+</span></span><span class="line"><span class="cl">INFO: Generating tcl scripts
+</span></span><span class="line"><span class="cl">INFO: Part of Xilinx_ZedBoard found -&gt; xc7z020clg484-1
+</span></span><span class="line"><span class="cl">INFO: Generating directives.tcl
+</span></span><span class="line"><span class="cl">INFO: Generating .gitignore
+</span></span><span class="line"><span class="cl">$ tree sample
+</span></span><span class="line"><span class="cl">sample
+</span></span><span class="line"><span class="cl">├── Makefile
+</span></span><span class="line"><span class="cl">├── directives.tcl
+</span></span><span class="line"><span class="cl">├── include
+</span></span><span class="line"><span class="cl">├── script
+</span></span><span class="line"><span class="cl">│   ├── cosim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csynth.tcl
+</span></span><span class="line"><span class="cl">│   ├── export.tcl
+</span></span><span class="line"><span class="cl">│   └── init.tcl
+</span></span><span class="line"><span class="cl">├── src
+</span></span><span class="line"><span class="cl">└── <span class="nb">test</span>
+</span></span><span class="line"><span class="cl">    ├── include
+</span></span><span class="line"><span class="cl">    └── src
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">6</span> directories, <span class="m">7</span> files
+</span></span></code></pre></div><p><code>-b</code>はボード名を指定します．
+使用可能なボード名は<code>list</code>コマンドで確認して下さい．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project list
+</span></span><span class="line"><span class="cl">Board               Part
+</span></span><span class="line"><span class="cl">--------------------------------------------------
+</span></span><span class="line"><span class="cl">Alpha-Data          xc7vx690tffg1157-2
+</span></span><span class="line"><span class="cl">KU_Alphadata        xcku060-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_ZedBoard     xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_AC701        xc7a200tfbg676-2
+</span></span><span class="line"><span class="cl">Xilinx_KC705        xc7k325tffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_KCU105       xcku040-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU116       xcku5p-ffvb676-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU1500      xcku115-flvb2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VC707        xc7vx485tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VC709        xc7vx690tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VCU108       xcvu095-ffva2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU110       xcvu190-flgc2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU118       xcvu9p-flga2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU1525      xcvu9p-fsgd2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_ZC702        xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_ZC706        xc7z045ffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_ZCU102       xczu9eg-ffvb1156-2-i
+</span></span><span class="line"><span class="cl">Xilinx_ZCU106       xczu7ev-ffvc1156-2-i-es2
+</span></span><span class="line"><span class="cl">Xilinx_A-U200       xcu200-fsgd2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_A-U250       xcu250-figd2104-2L-e
+</span></span><span class="line"><span class="cl">Basys3              xc7a35t1cpg236-1
+</span></span><span class="line"><span class="cl">Genesys2            xc7k325t2ffg900c-1
+</span></span><span class="line"><span class="cl">Zybo                xc7z010clg400-1
+</span></span><span class="line"><span class="cl">Zybo_Z7_10          xc7z010clg400-1
+</span></span><span class="line"><span class="cl">Zybo_Z7_20          xc7z020clg400-1
+</span></span></code></pre></div>]]></content></item><item><title>makeコマンドでVivado HLSを使う</title><link>https://Kenta11.github.io/posts/2019-02-10-make-for-vivado-hls/</link><pubDate>Tue, 12 Feb 2019 07:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-02-10-make-for-vivado-hls/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>私がVivado HLSでIPを作っているときに使う機能はほとんど限られている．
 Cシミュレーション，HDLの合成，そしてIPの出力である．
 これにGUIを使う必要はほとんど感じられない．
-makeコマンドでそれらの一連の処理が出来れば楽チンである．&lt;/p></description></item></channel></rss>
+makeコマンドでそれらの一連の処理が出来れば楽チンである．</p>
+<h2 id="cuiでvivado-hlsを使う">CUIでVivado HLSを使う<a href="#cui%e3%81%a7vivado-hls%e3%82%92%e4%bd%bf%e3%81%86" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<h3 id="tclでビルドする">tclでビルドする<a href="#tcl%e3%81%a7%e3%83%93%e3%83%ab%e3%83%89%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>FPGA開発日記のmsyksphinzさんが，tclとmakeを使ってビルドする方法を記事にしていた．</p>
+<p>記事：<a href="http://msyksphinz.hatenablog.com/entry/2016/09/15/020000" target="_blank" >コマンドラインからVivado HLSを使用するためのスクリプト</a></p>
+<p>なるほど！
+Makefileで環境変数を定義しておいて，tclのスクリプトでそれらを参照すれば，汎用的なMakefileを作れるみたいだ．</p>
+<p>このMakefileのターゲットは，allとcleanしかない．
+allはCのソースコードをIPに，cleanは生成物やログを削除する．
+しかし私はHDLの合成までやって，Cのコードにpragmaを追加してチューニングを行うことがある．
+なので場合によっては，HDLの合成までで止めたい．</p>
+<h3 id="makeコマンドでビルドする">makeコマンドでビルドする<a href="#make%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89%e3%81%a7%e3%83%93%e3%83%ab%e3%83%89%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>私がVivado HLSを使うときのディレクトリ構成に合わせて，Makefileとtclスクリプトを作る．
+作ったMakefileとサンプルプロジェクトは<a href="https://github.com/Kenta11/adder" target="_blank" >Github</a>に用意した．
+ディレクトリ構成を下に示す</p>
+<pre tabindex="0"><code>adder/
+├── Makefile
+├── directives.tcl
+├── include: 合成する関数のヘッダ
+│   └── adder.hpp
+├── src: 合成する関数の定義
+│   └── adder.cpp
+├── test: 合成する関数のテストベンチ
+│   ├── include
+│   │  └── test_adder.hpp
+│   └── src
+│       └── test_adder.cpp
+└── script: 合成のためのtclスクリプト
+     ├── csim.tcl
+     ├── csynth.tcl
+     ├── cosim.tcl
+     └── export.tcl
+</code></pre><p>msyksphinzさんの記事を参考に作ったMakefileを下に示す．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-makefile" data-lang="makefile"><span class="line"><span class="cl"><span class="c">#### configuration #####
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># project and solution name
+</span></span></span><span class="line"><span class="cl"><span class="k">export </span><span class="nv">HLS_TARGET</span>   <span class="o">=</span> adder
+</span></span><span class="line"><span class="cl"><span class="k">export </span><span class="nv">HLS_SOLUTION</span> <span class="o">=</span> basys3
+</span></span><span class="line"><span class="cl"><span class="c"># source files
+</span></span></span><span class="line"><span class="cl"><span class="k">export </span><span class="nv">HLS_SOURCE</span>   <span class="o">=</span> <span class="k">$(</span>wildcard src/*<span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">export </span><span class="nv">HLS_TEST</span>     <span class="o">=</span> <span class="k">$(</span>wildcard test/src/*<span class="k">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># result
+</span></span></span><span class="line"><span class="cl"><span class="nv">BASE_DIR</span> <span class="o">=</span> <span class="k">$(</span>HLS_TARGET<span class="k">)</span>/<span class="k">$(</span>HLS_SOLUTION<span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IP</span>       <span class="o">=</span> <span class="k">$(</span>BASE_DIR<span class="k">)</span>/impl
+</span></span><span class="line"><span class="cl"><span class="nv">COSIM</span>    <span class="o">=</span> <span class="k">$(</span>BASE_DIR<span class="k">)</span>/sim
+</span></span><span class="line"><span class="cl"><span class="nv">HDL</span>      <span class="o">=</span> <span class="k">$(</span>BASE_DIR<span class="k">)</span>/syn
+</span></span><span class="line"><span class="cl"><span class="nv">CSIM</span>     <span class="o">=</span> <span class="k">$(</span>BASE_DIR<span class="k">)</span>/csim
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">##### targets and commands #####
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">.PHONY</span><span class="o">:</span> <span class="n">all</span>
+</span></span><span class="line"><span class="cl"><span class="nf">all</span><span class="o">:</span> <span class="k">$(</span><span class="nv">IP</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">.PHONY</span><span class="o">:</span> <span class="n">export</span>
+</span></span><span class="line"><span class="cl"><span class="nf">export</span><span class="o">:</span> <span class="k">$(</span><span class="nv">IP</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nf">$(IP)</span><span class="o">:</span> <span class="k">$(</span><span class="nv">HDL</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl">        vivado_hls script/export.tcl
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">cosim</span><span class="o">:</span> <span class="k">$(</span><span class="nv">COSIM</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nf">$(COSIM)</span><span class="o">:</span> <span class="k">$(</span><span class="nv">HDL</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl">        vivado_hls script/cosim.tcl
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">.PHONY</span><span class="o">:</span> <span class="n">csynth</span>
+</span></span><span class="line"><span class="cl"><span class="nf">csynth</span><span class="o">:</span> <span class="k">$(</span><span class="nv">HDL</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nf">$(HDL)</span><span class="o">:</span> <span class="k">$(</span><span class="nv">CSIM</span><span class="k">)</span> <span class="k">$(</span><span class="nv">HLS_SOURCE</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl">        vivado_hls script/csynth.tcl
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">.PHONY</span><span class="o">:</span> <span class="n">csim</span>
+</span></span><span class="line"><span class="cl"><span class="nf">csim</span><span class="o">:</span> <span class="k">$(</span><span class="nv">CSIM</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nf">$(CSIM)</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        vivado_hls script/csim.tcl
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">.PHONY</span><span class="o">:</span> <span class="n">clean</span>
+</span></span><span class="line"><span class="cl"><span class="nf">clean</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        rm -rf <span class="k">$(</span>HLS_TARGET<span class="k">)</span> *.log
+</span></span></code></pre></div><p>これでmakeと打てばCのコードからIPが生成される．
+またHDLの合成だけやりたい場合は，make csynthと打てば良い．
+協調シミュレーション(cosim)は使わない場合もあるので，ターゲットを指定して実行した場合のみ使えるようになっている．</p>
+<h2 id="makefileとtclスクリプトを自動生成する">Makefileとtclスクリプトを自動生成する<a href="#makefile%e3%81%a8tcl%e3%82%b9%e3%82%af%e3%83%aa%e3%83%97%e3%83%88%e3%82%92%e8%87%aa%e5%8b%95%e7%94%9f%e6%88%90%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>新しくプロジェクトを作る場合，先程のMakefileとtclスクリプトをコピーすればよい．
+しかしプロジェクトによって変えたい部分がいくつかある．</p>
+<ul>
+<li>Makefile: プロジェクト名とソリューション名</li>
+<li>csynth.tcl: チップ情報とクロック制約</li>
+</ul>
+<p>これらの情報を入力として，Makefileとtclスクリプトを生成できるツールを作った↓</p>
+<p><a href="https://github.com/Kenta11/vivado_hls_create_project" target="_blank" >vivado_hls_create_project</a></p>
+<h3 id="vivado_hls_create_projectの設定">vivado_hls_create_projectの設定<a href="#vivado_hls_create_project%e3%81%ae%e8%a8%ad%e5%ae%9a" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>このツールを使うにあたって，設定が2つ必要となる．
+１つ目の設定は，Vivadoのパスである．
+ホームディレクトリに&quot;.vivado_hls_create_project&quot;という名前でVivadoのパスを書いたJSONファイルを置く．
+例えば&quot;/opt/Xilinx/Vivado/2018.3&quot;であれば，&quot;.vivado_hls_create_project&quot;の内容を以下のようにする．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;path_to_vivado&#34;</span><span class="p">:</span> <span class="s2">&#34;/opt/Xilinx/Vivado/2018.3&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>２つ目の設定は，vivado_hls_create_projectを使う際にsettings.(sh|zsh)をsourceすることである．</p>
+<p>またこれはオプションだが，Vivado HLSのボードファイルに普段使っているボードの情報を追記しておくと良い．
+ボードの情報は(Vivadoをインストールした場所が&quot;/opt/Xilinx/Vivado/2018.3&quot;であれば)，&quot;/opt/Xilinx/Vivado/2018.3/common/config/VivadoHls_boards.xml&quot;にある．
+ボード情報を追記する例として，Digilent社のBasys3を追記する場合を以下に示す．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;board</span> <span class="na">name=</span><span class="s">&#34;Basys3&#34;</span> <span class="na">display_name=</span><span class="s">&#34;Basys3&#34;</span> <span class="na">family=</span><span class="s">&#34;artix7&#34;</span> <span class="na">part=</span><span class="s">&#34;xc7a35t1cpg236-1&#34;</span>  <span class="na">device=</span><span class="s">&#34;xc7a35t&#34;</span> <span class="na">package=</span><span class="s">&#34;cpg236&#34;</span> <span class="na">speedgrade=</span><span class="s">&#34;-1&#34;</span> <span class="na">vendor=</span><span class="s">&#34;digilentinc.com&#34;</span> <span class="nt">/&gt;</span>
+</span></span></code></pre></div><h3 id="vivado_hls_create_projectで使えるボードの情報を見る">vivado_hls_create_projectで使えるボードの情報を見る<a href="#vivado_hls_create_project%e3%81%a7%e4%bd%bf%e3%81%88%e3%82%8b%e3%83%9c%e3%83%bc%e3%83%89%e3%81%ae%e6%83%85%e5%a0%b1%e3%82%92%e8%a6%8b%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>vivado_hls_create_projectには，Makefileとtclスクリプトを作成できるボードの情報を表示する機能がある．
+&ldquo;vivado_hls_create_project -l&quot;と入力してみると，以下の表示が得られる．
+Vivado HLSにデフォルトで登録されているボードだけでなく，追記したBasys3も見えている．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project -l
+</span></span><span class="line"><span class="cl">Board               Part
+</span></span><span class="line"><span class="cl">----------------------------
+</span></span><span class="line"><span class="cl">Alpha-Data          xc7vx690tffg1157-2
+</span></span><span class="line"><span class="cl">KU_Alphadata        xcku060-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_ZedBoard     xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_AC701        xc7a200tfbg676-2
+</span></span><span class="line"><span class="cl">Xilinx_KC705        xc7k325tffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_KCU105       xcku040-ffva1156-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU116       xcku5p-ffvb676-2-e
+</span></span><span class="line"><span class="cl">Xilinx_KCU1500      xcku115-flvb2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VC707        xc7vx485tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VC709        xc7vx690tffg1761-2
+</span></span><span class="line"><span class="cl">Xilinx_VCU108       xcvu095-ffva2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU110       xcvu190-flgc2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU118       xcvu9p-flga2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_VCU1525      xcvu9p-fsgd2104-2L-e
+</span></span><span class="line"><span class="cl">Xilinx_ZC702        xc7z020clg484-1
+</span></span><span class="line"><span class="cl">Xilinx_ZC706        xc7z045ffg900-2
+</span></span><span class="line"><span class="cl">Xilinx_ZCU102       xczu9eg-ffvb1156-2-i
+</span></span><span class="line"><span class="cl">Xilinx_ZCU106       xczu7ev-ffvc1156-2-i-es2
+</span></span><span class="line"><span class="cl">Xilinx_A-U200       xcu200-fsgd2104-2-e
+</span></span><span class="line"><span class="cl">Xilinx_A-U250       xcu250-figd2104-2L-e
+</span></span><span class="line"><span class="cl">Basys3              xc7a35t1cpg236-1
+</span></span></code></pre></div><h3 id="vivado_hls_create_projectでmakefileとtclスクリプトを生成する">vivado_hls_create_projectでMakefileとtclスクリプトを生成する<a href="#vivado_hls_create_project%e3%81%a7makefile%e3%81%a8tcl%e3%82%b9%e3%82%af%e3%83%aa%e3%83%97%e3%83%88%e3%82%92%e7%94%9f%e6%88%90%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>プロジェクト名とボード名を入力して，以下のようにコマンドを入力する．
+-pにはプロジェクト名，-bにはボード名(先程-lオプションで表示したもの)を指定する．
+するとMakefileとtclスクリプト，そしていくつかのディレクトリが生成される．</p>
+<p>includeとsrcはハードウェア化する関数のためのディレクトリ，test以下はテスト用のディレクトリだ．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vivado_hls_create_project -p adder -b Basys3
+</span></span><span class="line"><span class="cl">INFO:  Found part
+</span></span><span class="line"><span class="cl">INFO:  Generate Makefile
+</span></span><span class="line"><span class="cl">INFO:  Generate directories
+</span></span><span class="line"><span class="cl">INFO:  Generate tcl scripts
+</span></span><span class="line"><span class="cl">$ tree .
+</span></span><span class="line"><span class="cl">.
+</span></span><span class="line"><span class="cl">├── Makefile
+</span></span><span class="line"><span class="cl">├── directives.tcl
+</span></span><span class="line"><span class="cl">├── include
+</span></span><span class="line"><span class="cl">├── script
+</span></span><span class="line"><span class="cl">│   ├── cosim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csim.tcl
+</span></span><span class="line"><span class="cl">│   ├── csynth.tcl
+</span></span><span class="line"><span class="cl">│   └── export.tcl
+</span></span><span class="line"><span class="cl">├── src
+</span></span><span class="line"><span class="cl">└── <span class="nb">test</span>
+</span></span><span class="line"><span class="cl">    ├── include
+</span></span><span class="line"><span class="cl">    └── src
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">6</span> directories, <span class="m">6</span> files
+</span></span></code></pre></div><p>ハードウェア化するCコードをinclude, srcに，テストコードをtestに置けば，makeでIPの生成までやってくれる．</p>
+<h2 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>これでGUI無しにVivado HLSのプロジェクトを作ったりIPの生成が出来るようになった．
+もしこのツールを使いたい人や使ってみた人がいれば，感想や質問等を是非聞かせてほしい．</p>
+]]></content></item></channel></rss>

@@ -1,9 +1,37 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Git on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/git/</link><description>Recent content in Git on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sat, 04 Apr 2020 12:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/git/index.xml" rel="self" type="application/rss+xml"/><item><title>Gitチュートリアル</title><link>https://Kenta11.github.io/posts/2020-04-04-git-introduction-jp/</link><pubDate>Sat, 04 Apr 2020 12:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2020-04-04-git-introduction-jp/</guid><description>&lt;h2 id="gitの教材を作りました">Gitの教材を作りました&lt;a href="#git%e3%81%ae%e6%95%99%e6%9d%90%e3%82%92%e4%bd%9c%e3%82%8a%e3%81%be%e3%81%97%e3%81%9f" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>学生時代に，研究室に新しく入ってきた学部生向けにGitの解説をする機会がありました．
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Git on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/git/</link><description>Recent content in Git on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Sat, 04 Apr 2020 12:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/git/index.xml" rel="self" type="application/rss+xml"/><item><title>Gitチュートリアル</title><link>https://Kenta11.github.io/posts/2020-04-04-git-introduction-jp/</link><pubDate>Sat, 04 Apr 2020 12:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2020-04-04-git-introduction-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="gitの教材を作りました">Gitの教材を作りました<a href="#git%e3%81%ae%e6%95%99%e6%9d%90%e3%82%92%e4%bd%9c%e3%82%8a%e3%81%be%e3%81%97%e3%81%9f" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>学生時代に，研究室に新しく入ってきた学部生向けにGitの解説をする機会がありました．
 作成したドキュメントは簡単なC言語プログラムのバージョン管理を題材としており，Gitにおける必要最低限のサブコマンドが使えるようになることを目指しています．
 またGithubの使い方についてもレクチャーしています．
-この教材を加筆・修正したものを公開することにします．&lt;/p></description></item></channel></rss>
+この教材を加筆・修正したものを公開することにします．</p>
+<h2 id="git教材一覧">Git教材一覧<a href="#git%e6%95%99%e6%9d%90%e4%b8%80%e8%a6%a7" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<h3 id="教材の使用規約">教材の使用規約<a href="#%e6%95%99%e6%9d%90%e3%81%ae%e4%bd%bf%e7%94%a8%e8%a6%8f%e7%b4%84" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>教材をダウンロードした時点で，以下の規約に同意したものとみなします．</p>
+<ul>
+<li>教材の著作権はKenta Araiに帰属します</li>
+<li>教材の再配布，変更，商用利用の全てを許可します
+<ul>
+<li>ただしドキュメントには<code>Copyright (c) 2020 Kenta Arai</code>を残しておいて下さい</li>
+</ul>
+</li>
+<li>教材の利用によって生じた損害の一切に関して，著作者はなんら責任を負いません</li>
+</ul>
+<h3 id="リンク">リンク<a href="#%e3%83%aa%e3%83%b3%e3%82%af" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p><a href="Git-Introduction.pptx" >PPTX版</a> <a href="Git-Introduction.pdf" >PDF版</a></p>
+<p><a href="source_code.tar.gz" >C言語プログラムのプロジェクト</a></p>
+]]></content></item></channel></rss>

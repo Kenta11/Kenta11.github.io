@@ -1,29 +1,190 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>技術書 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/%E6%8A%80%E8%A1%93%E6%9B%B8/</link><description>Recent content in 技術書 on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Thu, 30 Jul 2020 23:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/%E6%8A%80%E8%A1%93%E6%9B%B8/index.xml" rel="self" type="application/rss+xml"/><item><title>UNIXという考え方 を読んだ</title><link>https://Kenta11.github.io/posts/2020-07-30-unix-philosophy/</link><pubDate>Thu, 30 Jul 2020 23:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2020-07-30-unix-philosophy/</guid><description>&lt;h2 id="書籍情報">書籍情報&lt;a href="#%e6%9b%b8%e7%b1%8d%e6%83%85%e5%a0%b1" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;ul>
-&lt;li>著者: Mike Gancarz&lt;/li>
-&lt;li>訳者: 芳尾 桂&lt;/li>
-&lt;li>書籍名: UNIXという考え方&lt;/li>
-&lt;li>出版社: オーム社&lt;/li>
-&lt;/ul>
-&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>　UNIX哲学を解説した、歴史的に最も有名な書籍であるところの&lt;strong>UNIXという考え方&lt;/strong>だが、恥ずかしながら一度も読んだことが無かった。
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>技術書 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/%E6%8A%80%E8%A1%93%E6%9B%B8/</link><description>Recent content in 技術書 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Thu, 30 Jul 2020 23:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/%E6%8A%80%E8%A1%93%E6%9B%B8/index.xml" rel="self" type="application/rss+xml"/><item><title>UNIXという考え方 を読んだ</title><link>https://Kenta11.github.io/posts/2020-07-30-unix-philosophy/</link><pubDate>Thu, 30 Jul 2020 23:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2020-07-30-unix-philosophy/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="書籍情報">書籍情報<a href="#%e6%9b%b8%e7%b1%8d%e6%83%85%e5%a0%b1" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<ul>
+<li>著者: Mike Gancarz</li>
+<li>訳者: 芳尾 桂</li>
+<li>書籍名: UNIXという考え方</li>
+<li>出版社: オーム社</li>
+</ul>
+<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　UNIX哲学を解説した、歴史的に最も有名な書籍であるところの<strong>UNIXという考え方</strong>だが、恥ずかしながら一度も読んだことが無かった。
 Amazonで別の書籍を注文するついでに購入した。
-長らくLinux環境で開発をしていたのでUNIX的な考え方を理解したつもりであったが、先人達の言葉でこの思想を再認識したかった。&lt;/p></description></item><item><title>ソフトウェア・ファーストを読んだ</title><link>https://Kenta11.github.io/posts/2020-07-26-software-first-jp/</link><pubDate>Mon, 27 Jul 2020 22:30:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2020-07-26-software-first-jp/</guid><description>&lt;h2 id="書籍情報">書籍情報&lt;a href="#%e6%9b%b8%e7%b1%8d%e6%83%85%e5%a0%b1" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;ul>
-&lt;li>
-&lt;p>著者: 及川 卓也&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>書籍名: ソフトウェア・ファースト あらゆるビジネスを一変させる最強戦略&lt;/p></description></item></channel></rss>
+長らくLinux環境で開発をしていたのでUNIX的な考え方を理解したつもりであったが、先人達の言葉でこの思想を再認識したかった。</p>
+<p>　<strong>UNIXという考え方</strong>は、UNIXと関連するプログラムの設計思想、そして使いこなし方を説いてくれた。
+UNIXの誕生から50余年を経ても、哲学のピースの多くは色褪せていない。</p>
+<p>　特に共感できたピースである定理2, 3, 8をご紹介したい。</p>
+<h2 id="定理2-一つのプログラムには一つのことをうまくやらせる">定理2: 一つのプログラムには一つのことをうまくやらせる<a href="#%e5%ae%9a%e7%90%862-%e4%b8%80%e3%81%a4%e3%81%ae%e3%83%97%e3%83%ad%e3%82%b0%e3%83%a9%e3%83%a0%e3%81%ab%e3%81%af%e4%b8%80%e3%81%a4%e3%81%ae%e3%81%93%e3%81%a8%e3%82%92%e3%81%86%e3%81%be%e3%81%8f%e3%82%84%e3%82%89%e3%81%9b%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　独自のプログラムを作っているときに、つい幾つものユーティリティを内蔵させる体験は多くの人が経験しているはずだ。
+一つより多くのことをプログラムにさせようとすれば、そのプログラムは保守しづらく、ごく少数のユーザにしか支持されなくなってしまう。</p>
+<p>　UNIX哲学では、小さなプログラムこそが美であると説いている。
+もし手の込んだコトをしたければ、標準入出力とパイプを活用して複数のプログラムを連携させればいい。</p>
+<hr>
+<p>　私は定理2に従わなかったプロダクトによって日常生活で苦しめられている。
+数年前に母が買ってきたDVDレコーダのリモコンだ。</p>
+<p>　リモコンはそれだけでテレビ番組の録画、DVDの再生、チャンネルの変更、番組表の切り替え、入力の切り替え、その他諸々ができる。
+母は器用に操作して数百時間分の番組を録画し、視聴している。</p>
+<p>　しかしただでさえテレビを見ない私は、たまにNHKを視ようとすると、数分はリモコンと格闘する羽目になる。
+一つのリモコンに、DVDレコーダが扱う機能の全てが操作できるように設計されていたからだ。
+しかもこのリモコンは少し変わっていて、あるボタンを押すと全てのボタンの機能が一時的に切り替わる恐ろしい代物だ。
+(Vimmerの私は、この変わったキーをEscapeキーと呼んでいる)</p>
+<h2 id="定理3-できるだけ早く試作する">定理3: できるだけ早く試作する<a href="#%e5%ae%9a%e7%90%863-%e3%81%a7%e3%81%8d%e3%82%8b%e3%81%a0%e3%81%91%e6%97%a9%e3%81%8f%e8%a9%a6%e4%bd%9c%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　プログラマが犯しがちな事の一つに、目的を忘れてつい大風呂敷を広げて&quot;至れり尽せりな&quot;プログラムを開発することがある。
+「あれができたら、これができたら」と設計の段階で余計な機能まで入れてしまうと、最後は誰も保守せず使わずなジャンクが生まれてしまう。
+定理2でも触れられていたように、あくまで&quot;一つのことをうまくやる&quot;プログラムを作ったほうがUNIX的には生産的だ。
+月を探索するために戦艦ヤマトやデス・スターを建造する必要は無い。</p>
+<p>　シンプルなプログラムを開発することが生産的なのは、ユーザからのフィードバックを反映させるチャンスが多いことも要因だ。
+シンプルさはプログラムのリリースを早め、ユーザにプログラムへの理解を促し、開発者にプログラムを修正しやすくさせる。
+もし問題のある機能を搭載してしまったとしても、シンプルなプログラムなら修正してすぐにリリースすることができる。</p>
+<p>　この考えは現代的なソフトウェア開発プロセスによく似ている。
+プロトタイプを作り、ユーザからのフィードバックを反映させ、開発と修正を反復し続けるのはアジャイル開発にも通じている。
+いきなり完璧なソフトウェアを目指すのではなく、ソフトウェアを成長させていく考え方は<a href="https://kenta11.github.io/2020/07/27/software-first-jp/" target="_blank" >先日読んだソフトウェア・ファースト</a>でも言及されていた。
+近頃広く受け入れられた思想が、数十年以上前に萌芽していたことは驚きである。</p>
+<h2 id="定理8-過度の対話的インタフェースを避ける">定理8: 過度の対話的インタフェースを避ける<a href="#%e5%ae%9a%e7%90%868-%e9%81%8e%e5%ba%a6%e3%81%ae%e5%af%be%e8%a9%b1%e7%9a%84%e3%82%a4%e3%83%b3%e3%82%bf%e3%83%95%e3%82%a7%e3%83%bc%e3%82%b9%e3%82%92%e9%81%bf%e3%81%91%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　対話的インタフェースは、プログラムの操作を逐一ユーザに尋ねるインタフェースだ。
+GUIはまさに対話的インタフェースの具体例である。
+Amazonで欲しい商品があれば、ユーザは「カートに入れる」ボタンでカートに入れる。
+購入を決めると、Amazonは適宜カード番号や住所を訪ねてくる。
+これはまさにプログラムとユーザの対話だ。</p>
+<p>　対話的インタフェースは多くの人々にフレンドリーなものの、コンピュータに対しては非フレンドリーである。
+対話的インタフェースは必要なデータや次に実行する処理を逐一訪ねてくる。
+この性質は他のプログラムとの連携を著しく困難にする。</p>
+<p>　またこれは私の考えだが、対話的インタフェースはプログラムの性能をユーザに律速させてしまう。
+UNIXは複数のプログラムをパイプで連携して、高度な処理を効率的に実現する。
+しかし対話的インタフェースは車のハンドルのようなもので、常にプログラムの面倒をみてやらなければならなくなる。
+対話的インタフェースはUNIXの強みを封じてしまうわけだ。</p>
+<h2 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　<strong>UNIXという考え方</strong>に登場する思想は現代でもその多くが色褪せておらず、非常に有益だった。
+今なお生き続けるUNIX、そして子孫的存在のLinuxに根付く&quot;UNIX哲学&quot;は、現代のプログラム開発にも大いに参考にできる。
+効率を重んじ、コンピュータの力を最大限に活用する哲学を身に着けて実践していきたい。</p>
+]]></content></item><item><title>ソフトウェア・ファーストを読んだ</title><link>https://Kenta11.github.io/posts/2020-07-26-software-first-jp/</link><pubDate>Mon, 27 Jul 2020 22:30:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2020-07-26-software-first-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="書籍情報">書籍情報<a href="#%e6%9b%b8%e7%b1%8d%e6%83%85%e5%a0%b1" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<ul>
+<li>
+<p>著者: 及川 卓也</p>
+</li>
+<li>
+<p>書籍名: ソフトウェア・ファースト あらゆるビジネスを一変させる最強戦略</p>
+</li>
+<li>
+<p>出版社: 日経BP</p>
+</li>
+<li>
+<p>日経BPブックナビリンク: <a href="https://www.nikkeibp.co.jp/atclpubmkt/book/19/P89910/" target="_blank" >https://www.nikkeibp.co.jp/atclpubmkt/book/19/P89910/</a></p>
+</li>
+<li>
+<p>Amazonリンク: <a href="https://www.amazon.co.jp/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B9%E3%83%88-%E3%81%82%E3%82%89%E3%82%86%E3%82%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%92%E4%B8%80%E5%A4%89%E3%81%95%E3%81%9B%E3%82%8B%E6%9C%80%E5%BC%B7%E6%88%A6%E7%95%A5-%E5%8F%8A%E5%B7%9D-%E5%8D%93%E4%B9%9F/dp/4822289915" target="_blank" >https://www.amazon.co.jp/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B9%E3%83%88-%E3%81%82%E3%82%89%E3%82%86%E3%82%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%92%E4%B8%80%E5%A4%89%E3%81%95%E3%81%9B%E3%82%8B%E6%9C%80%E5%BC%B7%E6%88%A6%E7%95%A5-%E5%8F%8A%E5%B7%9D-%E5%8D%93%E4%B9%9F/dp/4822289915</a></p>
+</li>
+</ul>
+<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　あの及川さんの書籍ということで発売後すぐに購入したのだが，しばらく積読してしまっていた．
+ソフトウェア開発に携わる者としてとても有意義な書籍で，しかも何年も繰り返し読みたい内容だった．</p>
+<p>　4月に就職してから組織でソフトウェアを開発することになり，改めて読んでみたくなった．
+企業でソフトウェアを開発する意義と組織作りの指針について，その道のエキスパートの考えを知りたくなったからだ．
+なぜソフトウェアなのか，ソフトウェアで何がしたいのか，そしてどのようにソフトウェアを創り上げるのか．
+「ソフトウェア・ファースト」ではその名の通り，ソフトウェアを核としたビジネスの考え方を知ることができる．</p>
+<p>　一人のソフトウェア開発者として，そして組織で開発する者として，ソフトウェア開発の考え方を身に着けたい．</p>
+<h2 id="読んだ感想">読んだ感想<a href="#%e8%aa%ad%e3%82%93%e3%81%a0%e6%84%9f%e6%83%b3" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>なるほど，と感じた点について列挙する．</p>
+<h3 id="ソフトウェアファースト">ソフトウェア・ファースト<a href="#%e3%82%bd%e3%83%95%e3%83%88%e3%82%a6%e3%82%a7%e3%82%a2%e3%83%95%e3%82%a1%e3%83%bc%e3%82%b9%e3%83%88" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li>pp.34</li>
+<li>IT活用を核としてビジネスを進めていく考え方</li>
+<li>ソフトウェアは破壊力のある手段，しかし決して全てを解決するわけではない</li>
+<li>ソフトウェア・ファーストで最も大事なことは，変化しないことへの理解
+<ul>
+<li>価値観，社会問題，世界観，etc&hellip;</li>
+<li>本著では，直近の時代で起きた，ディジタル化による新しい価値の創出についても触れている</li>
+</ul>
+</li>
+</ul>
+<h3 id="dxの本質はit活用を手の内化すること">DXの本質はIT活用を「手の内化」すること<a href="#dx%e3%81%ae%e6%9c%ac%e8%b3%aa%e3%81%afit%e6%b4%bb%e7%94%a8%e3%82%92%e6%89%8b%e3%81%ae%e5%86%85%e5%8c%96%e3%81%99%e3%82%8b%e3%81%93%e3%81%a8" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li>pp. 107</li>
+<li>トヨタ社で使われている言葉「手の内化」を，筆者はソフトウェア・ビジネスにも適用している
+<ul>
+<li>筆者曰く&quot;自社プロダクトの開発に重要な技術&quot;を自分たちが主導権を握って企画・開発し，武器にする，ということ</li>
+</ul>
+</li>
+<li>コアな技術の専門家やノウハウを社内に蓄積することで，事業の武器を磨いていくということか</li>
+</ul>
+<h3 id="組織改革を並行して進める">組織改革を並行して進める<a href="#%e7%b5%84%e7%b9%94%e6%94%b9%e9%9d%a9%e3%82%92%e4%b8%a6%e8%a1%8c%e3%81%97%e3%81%a6%e9%80%b2%e3%82%81%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<ul>
+<li>pp. 186</li>
+<li><code>使われ続けるプロダクトを生み出すために，企画の立て方・育て方と同じくらい大事なのが，それを実行する人と組織です．</code></li>
+<li>ソフトウェア技術を活かしていくために，<em>ミッション</em>を依代として人を集め育て，組織化することが大事</li>
+<li>ミッションはプロダクトにとっての巨視的な方向性
+<ul>
+<li>その組織が社会をどうしたいのか？ということ</li>
+<li>長い目で見て変わりにくい，抽象的なもので構わない</li>
+</ul>
+</li>
+<li>ミッションを定める -&gt; 人をミッションの方向に集める・育てる -&gt; 組織文化を作り上げていく -&gt; ミッションを達成するプロダクトを作る
+<ul>
+<li>ということだろうか？</li>
+</ul>
+</li>
+</ul>
+<h2 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>　「ソフトウェア・ファースト」は，ソフトウェア作りを生業とする人にとっての羅針盤となる書籍だと思う．
+ソフトウェアで社会を変えるための考え方，ソフトウェアの破壊力の活かし方，ソフトウェアを作る組織文化の育て方，それらを知るための足掛かりになるはずだ．
+これはソフトウェア開発に携わり始めた新人にとって心強いバイブルにもなるし，長くソフトウェア開発をしている人々にとっては方向転換を考える大きなきっかけにもなるだろう．</p>
+<p>　しかし同時に「ソフトウェア・ファースト」は立場によって見え方が大きく変わるとも思える．
+それは本書がビジネスを考える立場，ソフトウェアそのものを考える立場，組織のあり方を考える立場のそれぞれが考えるべき事柄を述べているためである．
+これらの立場は及川さんが今までに歩んできた道だ．</p>
+<p>　ソフトウェア・ファーストは，IT活用を核としてビジネスを進めていく考え方だ．
+立場によっては優先したい考えが他の立場と競合することもあるだろう．
+それでも様々な立場の人々が同じミッションを掲げてソフトウェアを中心としてビジネスを推し進めていく．
+この姿がソフトウェア・ファーストのコミュニティなのではないか．</p>
+<p>　私はしばらくソフトウェア開発に携わり続けるつもりだ．
+年月が経って立場を変えるようなことがあっても，「ソフトウェア・ファースト」を読み返してコミュニティを考え続けていきたい．</p>
+]]></content></item></channel></rss>

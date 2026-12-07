@@ -1,8 +1,113 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Python on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/python/</link><description>Recent content in Python on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Fri, 22 Jan 2021 00:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/python/index.xml" rel="self" type="application/rss+xml"/><item><title>Pythonでlibclangを使って関数呼び出しを探す</title><link>https://Kenta11.github.io/posts/2021-01-04-search-with-clang/</link><pubDate>Fri, 22 Jan 2021 00:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2021-01-04-search-with-clang/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>ひょんなことからCプログラム中のある関数を呼び出している箇所を見つけようと思った。
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Python on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/python/</link><description>Recent content in Python on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Fri, 22 Jan 2021 00:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/python/index.xml" rel="self" type="application/rss+xml"/><item><title>Pythonでlibclangを使って関数呼び出しを探す</title><link>https://Kenta11.github.io/posts/2021-01-04-search-with-clang/</link><pubDate>Fri, 22 Jan 2021 00:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2021-01-04-search-with-clang/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>ひょんなことからCプログラム中のある関数を呼び出している箇所を見つけようと思った。
 しかし巨大なプロジェクト相手には骨が折れる。
-ましてやマクロを介して関数を呼び出されていた場合には、手のつけようがない。&lt;/p></description></item></channel></rss>
+ましてやマクロを介して関数を呼び出されていた場合には、手のつけようがない。</p>
+<p>そこでプリプロセス済みのソースコードを一旦ASTにし、関数呼び出しをしている箇所を取り出せばいいと気付いた。
+調べてみると、LLVMのASTをイジったり中身を見る方法があるようだ。</p>
+<p>本稿ではPythonを使ってCソースコードの関数呼び出しを見つける。
+LLVMをゴリゴリ使うLigToolingなるものもあるようだが大変そうなので、PythonのClangインターフェースを使うことにする。</p>
+<h2 id="開発環境">開発環境<a href="#%e9%96%8b%e7%99%ba%e7%92%b0%e5%a2%83" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<ul>
+<li>CPU: x64</li>
+<li>OS: Manjaro XFCE</li>
+</ul>
+<h2 id="pythonを使って関数呼び出しを探す">Pythonを使って関数呼び出しを探す<a href="#python%e3%82%92%e4%bd%bf%e3%81%a3%e3%81%a6%e9%96%a2%e6%95%b0%e5%91%bc%e3%81%b3%e5%87%ba%e3%81%97%e3%82%92%e6%8e%a2%e3%81%99" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<h3 id="準備">準備<a href="#%e6%ba%96%e5%82%99" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>Pythonを使ってソースコードを解析するにあたり、PythonとClangの準備をする。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="c1"># Manjaroでは初めからPython3がインストール済みなので、Clangだけ準備する</span>
+</span></span><span class="line"><span class="cl">$ sudo pacman -S clang llvm <span class="c1"># clangだけでは今回のPythonプログラムが動かなかった...</span>
+</span></span></code></pre></div><p>clangモジュールが<code>/usr/lib/python3.9/site-packages/clang/</code>にあれば、準備完了だ。</p>
+<h3 id="関数呼び出しの箇所を探す">関数呼び出しの箇所を探す<a href="#%e9%96%a2%e6%95%b0%e5%91%bc%e3%81%b3%e5%87%ba%e3%81%97%e3%81%ae%e7%ae%87%e6%89%80%e3%82%92%e6%8e%a2%e3%81%99" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p><code>parse()</code>を呼び出すと、よしなにASTにしてくれる。
+どうやらプリプロセスまでしてくれるようだ。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># -*- coding: utf-8 -*-</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">clang.cindex</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">visitNode</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">search_function_name</span><span class="p">,</span> <span class="n">declared_function_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;FUNCTION_DECL&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">declared_function_name</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">spelling</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elif</span> <span class="n">node</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;CALL_EXPR&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="n">search_function_name</span><span class="p">,</span> <span class="n">declared_function_name</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">line</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">get_children</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">        <span class="n">visitNode</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">search_function_name</span><span class="p">,</span> <span class="n">declared_function_name</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Usage: </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> FUNCTION_NAME FILE&#34;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">index</span> <span class="o">=</span> <span class="n">clang</span><span class="o">.</span><span class="n">cindex</span><span class="o">.</span><span class="n">Index</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">tree</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">visitNode</span><span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">cursor</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</span></span></code></pre></div><p>もしも特定の名前の型や変数名を検索したい場合は、<code>visitNode()</code>を改造すればできる。
+なおASTのノードの種類については、clangモジュールに書かれていたコメントを参考に記述した。
+（FUNCTION_DECLは関数宣言な気もするが、どうも関数定義も含んでいるようだ。）</p>
+<h3 id="vim_snprintfを探す">vim_snprintf()を探す<a href="#vim_snprintf%e3%82%92%e6%8e%a2%e3%81%99" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>作成したPythonプログラムを使用して、関数呼び出しを探してみる。
+今回はvimのソースコードをターゲットに、<code>vim_snprintf</code>を探す。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/vim/vim
+</span></span><span class="line"><span class="cl">$ python3 sample.py vim_snprintf vim/src/main.c
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">106</span>
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">119</span>
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">153</span>
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">164</span>
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">185</span>
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">191</span>
+</span></span><span class="line"><span class="cl">vim_snprintf main <span class="m">230</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 長いので割愛</span>
+</span></span></code></pre></div><p>1列目に検索した関数名（もちろん<code>vim_snprintf</code>）、2列目に<code>vim_snprintf</code>を呼び出している関数名、3列目に行番号が標準出力されている。
+無事に<code>vim_snprintf</code>を呼び出している場所を見つけられた。</p>
+<h2 id="読者プレゼント">読者プレゼント<a href="#%e8%aa%ad%e8%80%85%e3%83%97%e3%83%ac%e3%82%bc%e3%83%b3%e3%83%88" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>お使いの環境で作業を試せる<code>Dockerfile</code>を置いておきます。
+リンクは<a href="Dockerfile" >こちら</a>。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-Dockerfile" data-lang="Dockerfile"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:20.04</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">LABEL</span> maintainer <span class="s2">&#34;Kenta Arai &lt;&gt;&#34;</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">COPY</span> sample.py /sample.py<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> apt update -y<span class="p">;</span> apt dist-upgrade -y<span class="p">;</span> apt autoremove -y <span class="o">&amp;&amp;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">    apt install git python3 python-clang -y <span class="o">&amp;&amp;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">    git clone https://github.com/vim/vim <span class="o">&amp;&amp;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">    python3 sample.py vim_snprintf vim/src/main.c<span class="err">
+</span></span></span></code></pre></div><h2 id="参考文献">参考文献<a href="#%e5%8f%82%e8%80%83%e6%96%87%e7%8c%ae" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<ul>
+<li><a href="https://blog.fenrir-inc.com/jp/2011/07/clang_syntax_analysis_interface_with_python.html" target="_blank" >Clang の構文解析インターフェースを Python から叩いてみようという話</a></li>
+<li><a href="http://asdm.hatenablog.com/entry/2015/01/08/170707" target="_blank" >Clangのpython bindingsを使う</a></li>
+<li><a href="https://github.com/llvm-mirror/clang/blob/master/bindings/python/clang/cindex.py" target="_blank" >llvm-mirror/clang clang/bindings/python/clang/cindex.py</a></li>
+</ul>
+]]></content></item></channel></rss>

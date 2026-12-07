@@ -1,2 +1,39 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Vivado on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/vivado/</link><description>Recent content in Vivado on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sun, 17 Feb 2019 20:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/vivado/index.xml" rel="self" type="application/rss+xml"/><item><title>Vivadoを使用する際にのみVivadoへパスを通す(Zsh編)</title><link>https://Kenta11.github.io/posts/2019-02-17-vivado-with-zsh/</link><pubDate>Sun, 17 Feb 2019 20:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-02-17-vivado-with-zsh/</guid><description>&lt;p>settings64.shをsourceしてVivadoへパスを通すと，gccやらcmakeが全てXilinxディレクトリの下にあるものになってしまう．
-そこで以前Qiitaにて，Vivadoを使用する際にのみVivadoへパスを通す方法について投稿した．&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Vivado on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/vivado/</link><description>Recent content in Vivado on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Sun, 17 Feb 2019 20:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/vivado/index.xml" rel="self" type="application/rss+xml"/><item><title>Vivadoを使用する際にのみVivadoへパスを通す(Zsh編)</title><link>https://Kenta11.github.io/posts/2019-02-17-vivado-with-zsh/</link><pubDate>Sun, 17 Feb 2019 20:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-02-17-vivado-with-zsh/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>settings64.shをsourceしてVivadoへパスを通すと，gccやらcmakeが全てXilinxディレクトリの下にあるものになってしまう．
+そこで以前Qiitaにて，Vivadoを使用する際にのみVivadoへパスを通す方法について投稿した．</p>
+<p>当該記事：<a href="https://qiita.com/Kenta11/items/2d132a66c599df76639d" target="_blank" >Vivadoの使用中にのみVivadoへのパスを通す</a></p>
+<p>このときはBashを使っていたのだが，私は最近はもっぱらZshを使っている．
+Zshであっても同じように，Vivadoを使用する際にのみVivadoへパスを通すことができる．</p>
+<p>.zshrcに以下の記述をする．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-zsh" data-lang="zsh"><span class="line"><span class="cl"><span class="c1"># vivado</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> vivado<span class="o">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">source</span> /path/to/Xilinx/Vivado/201x.x/settings64.sh
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># activate</span>
+</span></span><span class="line"><span class="cl">    /path/to/Xilinx/Vivado/201x.x/bin/vivado <span class="nv">$@</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># remove path</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">xilinx_path</span><span class="o">=(</span><span class="sb">`</span><span class="nb">echo</span> <span class="nv">$PATH</span> <span class="p">|</span> tr <span class="s2">&#34;:&#34;</span> <span class="s2">&#34;\n&#34;</span> <span class="p">|</span> grep <span class="s2">&#34;^/path/to/Xilinx&#34;</span><span class="sb">`</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="o">((</span><span class="nv">i</span> <span class="o">=</span> 0<span class="p">;</span> i &lt;<span class="o">=</span> <span class="si">${#</span><span class="nv">xilinx_path</span><span class="p">[@]</span><span class="si">}</span><span class="p">;</span> i++<span class="o">))</span><span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">export</span> <span class="nv">PATH</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> -n <span class="nv">$PATH</span> <span class="p">|</span> awk -v <span class="nv">RS</span><span class="o">=</span>: -v <span class="nv">ORS</span><span class="o">=</span>: <span class="s1">&#39;$0 != &#34;&#39;</span><span class="si">${</span><span class="nv">xilinx_path</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;&#34;&#39;</span> <span class="p">|</span> sed <span class="s1">&#39;s/:$//&#39;</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl">    <span class="k">done</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># vivado hls</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> vivado_hls<span class="o">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">source</span> /path/to/Xilinx/Vivado/201x.x/settings64.sh
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># activate</span>
+</span></span><span class="line"><span class="cl">    /path/to/Xilinx/Vivado/201x.x/bin/vivado_hls <span class="nv">$@</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># remove path</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">xilinx_path</span><span class="o">=(</span><span class="sb">`</span><span class="nb">echo</span> <span class="nv">$PATH</span> <span class="p">|</span> tr <span class="s2">&#34;:&#34;</span> <span class="s2">&#34;\n&#34;</span> <span class="p">|</span> grep <span class="s2">&#34;^/path/to/Xilinx&#34;</span><span class="sb">`</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="o">((</span><span class="nv">i</span> <span class="o">=</span> 0<span class="p">;</span> i &lt;<span class="o">=</span> <span class="si">${#</span><span class="nv">xilinx_path</span><span class="p">[@]</span><span class="si">}</span><span class="p">;</span> i++<span class="o">))</span><span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">export</span> <span class="nv">PATH</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> -n <span class="nv">$PATH</span> <span class="p">|</span> awk -v <span class="nv">RS</span><span class="o">=</span>: -v <span class="nv">ORS</span><span class="o">=</span>: <span class="s1">&#39;$0 != &#34;&#39;</span><span class="si">${</span><span class="nv">xilinx_path</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;&#34;&#39;</span> <span class="p">|</span> sed <span class="s1">&#39;s/:$//&#39;</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl">    <span class="k">done</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span></code></pre></div><p>settings64.shはbashのスクリプトだが，Zshでsourceしても動いた．
+&ldquo;/path/to&quot;の部分はVivadoをインストールしたパスにすること．
+&ldquo;201x.x&quot;も同様に，使っているバージョンに合わせること．</p>
+<p>vivadoの呼び出しが絶対パスになっているが，もちろんここを単に&quot;vivado&quot;としないこと．
+ここで定義したvivado関数を永久に再帰呼び出しする羽目になる．</p>
+]]></content></item></channel></rss>

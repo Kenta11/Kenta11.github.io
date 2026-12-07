@@ -1,12 +1,63 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Vim on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/vim/</link><description>Recent content in Vim on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 14 Jan 2019 20:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/vim/index.xml" rel="self" type="application/rss+xml"/><item><title>UbuntuにVim環境を用意する</title><link>https://Kenta11.github.io/posts/2019-01-14-install-vim-jp/</link><pubDate>Mon, 14 Jan 2019 20:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-01-14-install-vim-jp/</guid><description>&lt;h2 id="まえがき">まえがき&lt;a href="#%e3%81%be%e3%81%88%e3%81%8c%e3%81%8d" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>いろんなマシンでVimをビルドすることがあるので，その手順をメモ．&lt;/p>
-&lt;h2 id="vimをビルド">Vimをビルド&lt;a href="#vim%e3%82%92%e3%83%93%e3%83%ab%e3%83%89" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>GithubからVimをダウンロードする．&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Vim on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/vim/</link><description>Recent content in Vim on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Mon, 14 Jan 2019 20:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/vim/index.xml" rel="self" type="application/rss+xml"/><item><title>UbuntuにVim環境を用意する</title><link>https://Kenta11.github.io/posts/2019-01-14-install-vim-jp/</link><pubDate>Mon, 14 Jan 2019 20:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-01-14-install-vim-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="まえがき">まえがき<a href="#%e3%81%be%e3%81%88%e3%81%8c%e3%81%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>いろんなマシンでVimをビルドすることがあるので，その手順をメモ．</p>
+<h2 id="vimをビルド">Vimをビルド<a href="#vim%e3%82%92%e3%83%93%e3%83%ab%e3%83%89" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>GithubからVimをダウンロードする．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/vim/vim
+</span></span></code></pre></div><p>ビルドの設定をしてからビルドする．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ make distclean <span class="c1"># すでにビルドをしたことがある場合は実行しておく</span>
+</span></span><span class="line"><span class="cl">$ ./configure --with-features<span class="o">=</span>huge <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --disable-darwin <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --disable-selinux <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --enable-fail-if-missing <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --enable-python3interp<span class="o">=</span>dynamic <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --enable-cscope <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --enable-fontset <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --with-compiledby<span class="o">=</span>kenta <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --enable-gui<span class="o">=</span>no <span class="se">\
+</span></span></span><span class="line"><span class="cl">            --prefix<span class="o">=</span>/usr/local
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">$ make -j8 <span class="c1"># マシンのスペックによって値は変える</span>
+</span></span></code></pre></div><h2 id="vimをインストール">Vimをインストール<a href="#vim%e3%82%92%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>Ubuntuの場合，checkinstallを使うことでVimをaptで管理できる．
+make installせずにこちらを使う．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ apt install checkinstall
+</span></span><span class="line"><span class="cl">$ checkinstall
+</span></span><span class="line"><span class="cl"><span class="c1"># インストールするパッケージが更新されないように，holdをかけておく</span>
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim hold&#34;</span>         <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim-common hold&#34;</span>  <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim-runtime hold&#34;</span> <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim-tiny hold&#34;</span>    <span class="p">|</span> dpkg --set-selections
+</span></span></code></pre></div><h2 id="plugin">Plugin<a href="#plugin" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>Vimのプラグインを準備する．私のVim用設定ファイルはGithub上に置いてあるので，これを使う．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/Kenta11/dotfiles <span class="p">;</span> <span class="nb">cd</span> dotfiles
+</span></span><span class="line"><span class="cl">$ bash install.sh
+</span></span></code></pre></div><p>これでホームに.vimと.vimrcのシンボリックリンクができる．vimを実行すればプラグインがインストールされる．</p>
+<h2 id="もしuninstallする場合は">もしuninstallする場合は<a href="#%e3%82%82%e3%81%97uninstall%e3%81%99%e3%82%8b%e5%a0%b4%e5%90%88%e3%81%af" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>以下のコマンドを実行する．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim install&#34;</span>         <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim-common install&#34;</span>  <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim-runtime install&#34;</span> <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;vim-tiny install&#34;</span>    <span class="p">|</span> dpkg --set-selections
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">$ apt remove --purge vim
+</span></span></code></pre></div>]]></content></item></channel></rss>

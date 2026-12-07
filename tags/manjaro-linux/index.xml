@@ -1,20 +1,211 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Manjaro Linux on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/manjaro-linux/</link><description>Recent content in Manjaro Linux on Kenta Arai Webpage</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Fri, 19 Aug 2022 23:45:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/manjaro-linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Manjaroで静的IPアドレスを設定</title><link>https://Kenta11.github.io/posts/2022-08-19-set-static-ip-jp/</link><pubDate>Fri, 19 Aug 2022 23:45:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2022-08-19-set-static-ip-jp/</guid><description>&lt;h2 id="はじめに">はじめに&lt;a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>静的IPアドレスを設定するだけでも記事が色々あり，どれを信用したらいいか全く分からなかった．
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Manjaro Linux on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/manjaro-linux/</link><description>Recent content in Manjaro Linux on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Fri, 19 Aug 2022 23:45:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/manjaro-linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Manjaroで静的IPアドレスを設定</title><link>https://Kenta11.github.io/posts/2022-08-19-set-static-ip-jp/</link><pubDate>Fri, 19 Aug 2022 23:45:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2022-08-19-set-static-ip-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>静的IPアドレスを設定するだけでも記事が色々あり，どれを信用したらいいか全く分からなかった．
 netplanであったり，systemd-networkdであったり，NetworkManagerであったり，どれを使えば良いんじゃい，という具合である．
-備忘録として，実施した手順を記録しておく．&lt;/p></description></item><item><title>manjaro linuxのミラーサーバを更新する</title><link>https://Kenta11.github.io/posts/2019-05-19-update-mirrorlist-jp/</link><pubDate>Sun, 19 May 2019 14:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-05-19-update-mirrorlist-jp/</guid><description>&lt;h2 id="tukubaのミラーサーバが死んだ">tukubaのミラーサーバが死んだ&lt;a href="#tukuba%e3%81%ae%e3%83%9f%e3%83%a9%e3%83%bc%e3%82%b5%e3%83%bc%e3%83%90%e3%81%8c%e6%ad%bb%e3%82%93%e3%81%a0" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>pacmanでパッケージを更新しようとしたところ，以下のメッセージが表示された．&lt;/p></description></item><item><title>Windows PCにManajaro Linuxをデュアルブートする</title><link>https://Kenta11.github.io/posts/2019-01-08-install-manjaro-linux-jp/</link><pubDate>Tue, 08 Jan 2019 23:00:00 +0900</pubDate><guid>https://Kenta11.github.io/posts/2019-01-08-install-manjaro-linux-jp/</guid><description>&lt;h2 id="前書き">前書き&lt;a href="#%e5%89%8d%e6%9b%b8%e3%81%8d" class="anchor" aria-hidden="true">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round">
- &lt;path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3">&lt;/path>
- &lt;line x1="8" y1="12" x2="16" y2="12">&lt;/line>
- &lt;/svg>&lt;/a>&lt;/h2>
-&lt;p>新しいノートPCを購入した．
+備忘録として，実施した手順を記録しておく．</p>
+<h2 id="上手くいかなかったケースsystemd-networkdを使う方法">上手くいかなかったケース：systemd-networkdを使う方法<a href="#%e4%b8%8a%e6%89%8b%e3%81%8f%e3%81%84%e3%81%8b%e3%81%aa%e3%81%8b%e3%81%a3%e3%81%9f%e3%82%b1%e3%83%bc%e3%82%b9systemd-networkd%e3%82%92%e4%bd%bf%e3%81%86%e6%96%b9%e6%b3%95" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p><a href="https://wiki.archlinux.jp/index.php/Systemd-networkd#.E6.9C.89.E7.B7.9A.E3.82.A2.E3.83.80.E3.83.97.E3.82.BF.E3.81.A7.E5.9B.BA.E5.AE.9A_IP_.E3.82.92.E4.BD.BF.E7.94.A8" target="_blank" >ArchWiki</a>にもあるように，<code>/etc/systemd/network</code>下に設定ファイルを記述し，<code>systemd-networkd</code>を再起動する．
+これで静的IPアドレスを設定できるのだが，なんとDHCPクライアントが動きっぱなしであるため，IPアドレスを2つ持ってしまう．
+2つ持つなんてホントにできるのか分かっていないのだが，<code>ip</code>コマンドで2つのIPアドレス（静的に設定したものとDHCPサーバから取得したもの）を確認できる．</p>
+<h2 id="上手くいくケースnmcliを使う方法">上手くいくケース：nmcliを使う方法<a href="#%e4%b8%8a%e6%89%8b%e3%81%8f%e3%81%84%e3%81%8f%e3%82%b1%e3%83%bc%e3%82%b9nmcli%e3%82%92%e4%bd%bf%e3%81%86%e6%96%b9%e6%b3%95" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>NetworkManagerもネットワーク設定のためのツールであるが，こちらではDHCPクライアントを停止させる方法があった．
+nmcliを使って簡単に設定をすることができる．</p>
+<p>以下の例では，インターフェースensに静的IPアドレスを設定する例を示す．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ sudo nmcli c down ens <span class="c1"># インターフェースを無効化</span>
+</span></span><span class="line"><span class="cl">$ sudo nmcli c modify ens ipv4.addresses XXX.XXX.XXX.XXX/XX <span class="c1"># IPアドレスXXX.XXX.XXX.XXX，サブネットマスクXXを設定</span>
+</span></span><span class="line"><span class="cl">$ sudo nmcli c modify ens ipv4.gateway XXX.XXX.XXX.XXX <span class="c1"># デフォルトゲートウェイのIPアドレスを設定</span>
+</span></span><span class="line"><span class="cl">$ sudo nmcli c modify ens ipv4.method manual <span class="c1"># IPアドレスを静的に設定（これでDHCPサーバからIPアドレスを取得しなくなる）</span>
+</span></span><span class="line"><span class="cl">$ sudo nmcli c up ens <span class="c1"># インターフェースを有効化</span>
+</span></span><span class="line"><span class="cl">$ 
+</span></span><span class="line"><span class="cl">$ sudo systemctl restart NetworkManager <span class="c1"># NetworkManagerを再起動</span>
+</span></span></code></pre></div><p>以上の手順で，静的に設定したIPアドレスのみを使用するようになる．</p>
+]]></content></item><item><title>manjaro linuxのミラーサーバを更新する</title><link>https://Kenta11.github.io/posts/2019-05-19-update-mirrorlist-jp/</link><pubDate>Sun, 19 May 2019 14:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-05-19-update-mirrorlist-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="tukubaのミラーサーバが死んだ">tukubaのミラーサーバが死んだ<a href="#tukuba%e3%81%ae%e3%83%9f%e3%83%a9%e3%83%bc%e3%82%b5%e3%83%bc%e3%83%90%e3%81%8c%e6%ad%bb%e3%82%93%e3%81%a0" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>pacmanでパッケージを更新しようとしたところ，以下のメッセージが表示された．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">:: パッケージデータベースの同期中...
+</span></span><span class="line"><span class="cl">エラー: ファイル <span class="s1">&#39;core.db&#39;</span> を ftp.tsukuba.wide.ad.jp から取得するのに失敗しました : The requested URL returned error: <span class="m">403</span>
+</span></span><span class="line"><span class="cl">エラー: core の更新に失敗しました <span class="o">(</span>予期しないエラー<span class="o">)</span>
+</span></span><span class="line"><span class="cl">エラー: ファイル <span class="s1">&#39;extra.db&#39;</span> を ftp.tsukuba.wide.ad.jp から取得するのに失敗しました : The requested URL returned error: <span class="m">403</span>
+</span></span><span class="line"><span class="cl">エラー: extra の更新に失敗しました <span class="o">(</span>予期しないエラー<span class="o">)</span>
+</span></span><span class="line"><span class="cl">エラー: ファイル <span class="s1">&#39;community.db&#39;</span> を ftp.tsukuba.wide.ad.jp から取得するのに失敗しました : The requested URL returned error: <span class="m">403</span>
+</span></span><span class="line"><span class="cl">エラー: community の更新に失敗しました <span class="o">(</span>予期しないエラー<span class="o">)</span>
+</span></span><span class="line"><span class="cl">エラー: ファイル <span class="s1">&#39;multilib.db&#39;</span> を ftp.tsukuba.wide.ad.jp から取得するのに失敗しました : The requested URL returned error: <span class="m">403</span>
+</span></span><span class="line"><span class="cl">エラー: multilib の更新に失敗しました <span class="o">(</span>予期しないエラー<span class="o">)</span>
+</span></span><span class="line"><span class="cl">エラー: 全てのデータベースの同期に失敗しました
+</span></span></code></pre></div><p>403が帰ってきたということはつまり，ftp.tukuba.wide.ad.jpにアクセスできないわけだ．
+archlinuxのミラーサーバをチェックしにいくと，5月16日から接続不能になっていることがわかった．</p>
+<p><a href="https://www.archlinux.jp/mirrors/ftp.tsukuba.wide.ad.jp/" target="_blank" >tukubaサーバのチェックログ</a>．</p>
+<h2 id="pacmanが参照するリポジトリを更新する">pacmanが参照するリポジトリを更新する<a href="#pacman%e3%81%8c%e5%8f%82%e7%85%a7%e3%81%99%e3%82%8b%e3%83%aa%e3%83%9d%e3%82%b8%e3%83%88%e3%83%aa%e3%82%92%e6%9b%b4%e6%96%b0%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>ミラーサーバの更新の仕方はmanjaro wikiに書かれていた．</p>
+<p><a href="https://wiki.manjaro.org/index.php?title=Pacman-mirrors%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%AB%E3%82%88%E3%82%8B%E3%83%9F%E3%83%A9%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E6%9B%B4%E6%96%B0" target="_blank" >Pacman-mirrorsコマンドによるミラーサーバーリストの更新</a>．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ sudo pacman-mirrors --fasttrack <span class="o">&amp;&amp;</span> sudo pacman -Syy
+</span></span><span class="line"><span class="cl"><span class="o">[</span>sudo<span class="o">]</span> kenta のパスワード:
+</span></span><span class="line"><span class="cl">::INFO Downloading mirrors from repo.manjaro.org
+</span></span><span class="line"><span class="cl">::INFO Using custom mirror file
+</span></span><span class="line"><span class="cl">::INFO Querying mirrors - This may take some <span class="nb">time</span>
+</span></span><span class="line"><span class="cl">  0.130 Japan          : http://ftp.riken.jp/Linux/manjaro/
+</span></span><span class="line"><span class="cl">  0.392 Japan          : ftp://ftp.riken.jp/Linux/manjaro/
+</span></span><span class="line"><span class="cl">::INFO Writing mirror list
+</span></span><span class="line"><span class="cl">::Japan           : http://ftp.riken.jp/Linux/manjaro/stable/<span class="nv">$repo</span>/<span class="nv">$arch</span>
+</span></span><span class="line"><span class="cl">::INFO Mirror list generated and saved to: /etc/pacman.d/mirrorlist
+</span></span><span class="line"><span class="cl">:: パッケージデータベースの同期中...
+</span></span><span class="line"><span class="cl"> core                                                                                   151.1 KiB  4.92M/s 00:00 <span class="o">[</span><span class="c1">####################################################################] 100%</span>
+</span></span><span class="line"><span class="cl"> extra                                                                                 1807.1 KiB  12.9M/s 00:00 <span class="o">[</span><span class="c1">####################################################################] 100%</span>
+</span></span><span class="line"><span class="cl"> community                                                                                5.2 MiB  2.43M/s 00:02 <span class="o">[</span><span class="c1">####################################################################] 100%</span>
+</span></span><span class="line"><span class="cl"> multilib                                                                               184.0 KiB  6.66M/s 00:00 <span class="o">[</span><span class="c1">####################################################################] 100%</span>
+</span></span></code></pre></div><p>理研のミラーサーバを利用する設定に変更された．</p>
+]]></content></item><item><title>Windows PCにManajaro Linuxをデュアルブートする</title><link>https://Kenta11.github.io/posts/2019-01-08-install-manjaro-linux-jp/</link><pubDate>Tue, 08 Jan 2019 23:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2019-01-08-install-manjaro-linux-jp/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h2 id="前書き">前書き<a href="#%e5%89%8d%e6%9b%b8%e3%81%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>新しいノートPCを購入した．
 SSDの容量が大きかったので，Linuxをデュアルブートしたいと思う．
-ディストリビューションはManajro Linuxを選択した．&lt;/p></description></item></channel></rss>
+ディストリビューションはManajro Linuxを選択した．</p>
+<p>Manjaro LinuxはArch Linuxにデスクトップ環境を追加したもので，<a href="https://distrowatch.com/dwres.php?resource=popularity" target="_blank" >ディストロウォッチのヒットランキング</a>では最近一年で一位の人気のようだ．
+Manajro Linuxを選んだ理由は3つある．</p>
+<ul>
+<li>リリースモデルがローリング・リリースである
+<ul>
+<li>リポジトリ上のソフトウェアが常に最新</li>
+</ul>
+</li>
+<li>パッケージマネージャであるpacmanの使用感がシンプル
+<ul>
+<li>apt，dpkgやyumよりも使いやすくて好き</li>
+</ul>
+</li>
+<li>Arch Linuxが標準で持たないデスクトップ環境が備わっている</li>
+</ul>
+<h2 id="manjaro-linuxをインストールする">Manjaro Linuxをインストールする<a href="#manjaro-linux%e3%82%92%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>インストールの手順はArch Wikiを参照しながら行った．</p>
+<h3 id="isoイメージを用意する">ISOイメージを用意する<a href="#iso%e3%82%a4%e3%83%a1%e3%83%bc%e3%82%b8%e3%82%92%e7%94%a8%e6%84%8f%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>まずは<a href="https://manjaro.org/download/" target="_blank" >公式のホームページ</a>からISOイメージをダウンロードする．
+XFCEやGNOMEなどデスクトップ環境の異なるエディションがあるので，好きなものを選ぶ．
+私はi3エディションを選択した．</p>
+<p>ダウンロードが終わったら，<a href="https://rufus.ie/" target="_blank" >Rufus</a>を使ってUSBメモリにISOイメージを焼く．
+書込みの際にDDモードで書き込むかを尋ねられるので，DDモードを選択する．</p>
+<p>これでインストールメディアが完成した．</p>
+<h3 id="ssdをデュアルブートが出来るように設定する">SSDをデュアルブートが出来るように設定する<a href="#ssd%e3%82%92%e3%83%87%e3%83%a5%e3%82%a2%e3%83%ab%e3%83%96%e3%83%bc%e3%83%88%e3%81%8c%e5%87%ba%e6%9d%a5%e3%82%8b%e3%82%88%e3%81%86%e3%81%ab%e8%a8%ad%e5%ae%9a%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>購入したマシンのSSDはWindowsによって暗号化がされていた．
+このままUEFIの設定を変更するとWindows10がブートできなくなるので，まず暗号化を無効にする．
+まずWindowsのアイコンを右クリックし，設定を開く．
+『更新とセキュリティ』をクリックし，『デバイスの暗号化』にある『オフにする』を選択する．
+暫く待つと，暗号化が解除された．</p>
+<p>次にSSDにLinuxをインストールする領域を確保する．
+Windowsのアイコンを右クリックし,『ディスクの管理』を選択する．
+Cドライブを右クリックし，『ボリュームの縮小』を選択する．
+私はSSDをWindows10とLinux用で半分ずつに分けた．</p>
+<p>続いてUEFIの設定を変更する．
+このときインストールメディアのUSBメモリを接続しておく．
+同じくWindowsの設定ウィンドウで『更新とセキュリティ』をクリックし，『回復』の『今すぐ再起動』をクリックする．
+すると再起動にUEFIを起動するか聞かれるので，するを選ぶ．
+UEFIが起動したら，高速スタートアップの設定，ファストブート，セキュアブートを解除する．
+そしてUSBメモリのBoot Priorityを一番にし，その後OSを起動する．</p>
+<h3 id="インストール">インストール<a href="#%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>USBメモリのManajro Linuxが起動したら，OSのインストーラを実行してSSDの空き領域にインストールする．
+インストーラの使い方はManjaro Wikiを参照すると良い(<a href="https://wiki.manjaro.org/index.php/Install_Desktop_Environments" target="_blank" >https://wiki.manjaro.org/index.php/Install_Desktop_Environments</a>)．</p>
+<h2 id="環境設定">環境設定<a href="#%e7%92%b0%e5%a2%83%e8%a8%ad%e5%ae%9a" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<h3 id="日本語入力">日本語入力<a href="#%e6%97%a5%e6%9c%ac%e8%aa%9e%e5%85%a5%e5%8a%9b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>日本語入力が出来なかったので，そのためのパッケージをインストール</p>
+<p>参考：<a href="https://confluence.jaytaala.com/pages/viewpage.action?pageId=18579517" target="_blank" >Japanese input with i3 and Arch/Manjaro</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo pacman -S fcitx-im fcitx-configtool fcitx-mozc yay
+</span></span><span class="line"><span class="cl">yay -S ttf-vlgothic<span class="se">\
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;# Japanese input\
+</span></span></span><span class="line"><span class="cl"><span class="s2">export QT_IM_MODULE=fcitx\
+</span></span></span><span class="line"><span class="cl"><span class="s2">export XMODIFIERS=@im=fcitx\
+</span></span></span><span class="line"><span class="cl"><span class="s2">export GTK_IM_MODULE=fcitx&#34;</span> &gt;&gt; ~/.profile
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;exec --no-startup-id fcitx -d&#34;</span> &gt;&gt; ~/.config/i3/config
+</span></span></code></pre></div><h3 id="ディレクトリ名">ディレクトリ名<a href="#%e3%83%87%e3%82%a3%e3%83%ac%e3%82%af%e3%83%88%e3%83%aa%e5%90%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>OSをインストールした際にリージョンをJapanとしたところ，ホームにあるディレクトリ名が日本語になってしまった．
+以下のコマンドで英語に書き換える．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="nv">LANG</span><span class="o">=</span>C xdg-user-dirs-update --force
+</span></span></code></pre></div><p>日本語名のディレクトリは残ってしまったので自分で消した．</p>
+<h3 id="時計">時計<a href="#%e6%99%82%e8%a8%88" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h3>
+<p>Manajro Linuxでは9時間前の時刻が表示された．
+これはWindowsとハードウェアクロックを共有していることが原因だそうだ(参考：https://wiki.archlinux.org/index.php/System_time#Time_standard)．
+LinuxとWindowsの双方で正しい時刻が表示されるように設定する．</p>
+<h4 id="linux">Linux<a href="#linux" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h4>
+<p>ntpdを有効にして，ハードウェアクロックをUTCで同期する．</p>
+<p>参考</p>
+<ul>
+<li><a href="https://qiita.com/mopp/items/f1912433abbed69f5f99#%E6%99%82%E5%88%BB%E3%81%AE%E8%A8%AD%E5%AE%9A" target="_blank" >VAIO Z で Arch LinuxとWindows 10をデュアルブートする</a></li>
+<li><a href="https://wiki.archlinux.jp/index.php/%E6%99%82%E5%88%BB#Windows_.E3.81.A7_UTC_.E3.82.92.E4.BD.BF.E3.81.86" target="_blank" >ArchWiki 時刻</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">pacman -S ntp
+</span></span><span class="line"><span class="cl">timedatectl set-local-rtc <span class="nb">false</span>
+</span></span><span class="line"><span class="cl">ntpd -gq
+</span></span><span class="line"><span class="cl">hwclock --systohc
+</span></span><span class="line"><span class="cl">systemctl <span class="nb">enable</span> ntpd.service
+</span></span></code></pre></div><h4 id="windows">Windows<a href="#windows" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h4>
+<p>WindowsにハードウェアクロックをUTCとして使わせる．
+Win+rでregeditを起動し，以下のレジストリに16進数で1のDWORD値を設定する．</p>
+<pre tabindex="0"><code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation\RealTimeIsUniversal
+</code></pre><h2 id="後書き">後書き<a href="#%e5%be%8c%e6%9b%b8%e3%81%8d" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h2>
+<p>Manjaro LinuxとWindowsを両方使える環境が出来た．
+PowerPointのスライドやWindowsでしか使えないアプリはWindows10で，開発やレポートはManjaro Linuxでやろうと思っている．</p>
+]]></content></item></channel></rss>
