@@ -1,12 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>MICRO-1 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/micro-1/</link><description>Recent content in MICRO-1 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.1</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 19:35:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/micro-1/index.xml" rel="self" type="application/rss+xml"/><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p>久しぶりに MICRO-1 を触る機会があったのだが，このマシンではジャンプできる範囲が狭いという点を思い出した．前に投稿した電卓プログラムはそれが原因で，最初に書いたバージョンではうまく動かなかった．そのため，うまくジャンプできるように，サブルーチンの並びを変えたり，命令数を削るなどの涙ぐましい努力をしたことを覚えている．</p>
-<p>ジャンプできる範囲が狭い理由は機械命令の実装にあって，PC 相対で 8bit の即値を加算する仕組みだからである．つまり，メモリ空間は 16bit と広大であるが，ジャンプできる範囲はジャンプ命令のアドレスから，-128 から 127 の範囲である．ちょっと長いサブルーチンを書いてしまうと，そのサブルーチンをまたぐようなジャンプができなくなる．（現にそれで苦しんだ）</p>
-<p>ただし，ジャンプできる範囲が狭いのは「機械命令の実装」が理由である．すなわち MICRO-1 そのものはジャンプできる範囲を制限しない．幸いにして EX 命令は好きに実装できる上に，よく考えたら命令長は 16 bit でなくてもいいのである．よって命令内に十分な大きさの即値を持たせて，メモリ空間のどこへでもジャンプできる機械命令を実装する余地があるのである．</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>MICRO-1 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/micro-1/</link><description>Recent content in MICRO-1 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.2</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 19:35:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/micro-1/index.xml" rel="self" type="application/rss+xml"/><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p><strong>追記：BIX 命令使えば良かったのでは&hellip;？まあ，その場合は戻るアドレスをどこかに書いておかないといけないから，BIX とロングジャンプは一長一短か．</strong></p>
+<p>久しぶりに MICRO-1 を触る機会があり，このマシンではジャンプできる範囲が狭いという点を思い出した．前に投稿した電卓プログラムはそれが原因で，最初に書いたバージョンではうまく動かなかった．そのため，うまくジャンプできるように，サブルーチンの並びを変えたり，命令数を削るなどの涙ぐましい努力をしたことを覚えている．</p>
+<p>ジャンプできる範囲が狭い理由は機械命令の実装にあって，PC 相対で 8bit の即値を加算する仕組みだからである．つまり，メモリ空間は 16bit と広大であるが，ジャンプできる範囲は命令のアドレスから -128 から 127 の範囲である．ちょっと長いサブルーチンを書いてしまうと，そのサブルーチンをまたぐようなジャンプができなくなる．（現にそれで苦しんだ）</p>
+<p>ただし，ジャンプできる範囲が狭いのは「機械命令の実装」が理由である．すなわち MICRO-1 そのものはジャンプできる範囲を制限しない．幸いにも EX 命令は好きに実装できる上に，よく考えたら命令長は 16 bit でなくてもいいのである．よって命令内に十分な大きさの即値を持たせて，メモリ空間のどこへでもジャンプできる機械命令を実装する余地があるのである．</p>
 <h1 id="ロングジャンプ可能な32bit-命令を考える">ロングジャンプ可能な32bit 命令を考える<a href="#%e3%83%ad%e3%83%b3%e3%82%b0%e3%82%b8%e3%83%a3%e3%83%b3%e3%83%97%e5%8f%af%e8%83%bd%e3%81%aa32bit-%e5%91%bd%e4%bb%a4%e3%82%92%e8%80%83%e3%81%88%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" class="feather">
       <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
       <line x1="8" y1="12" x2="16" y2="12"></line>
    </svg></a></h1>
-<p>今回考えるジャンプ命令は C 言語標準ライブラリにあるロングジャンプとは関係ないが，語感的に分かりやすいのでロングジャンプという．</p>
+<p>今回考えるジャンプ命令は C 言語標準ライブラリにあるロングジャンプとは関係ないが，語感的に分かりやすいのでロングジャンプということにする．</p>
 <p>まず EX 命令はアセンブラ的には何を実装しても許される．なので EX 命令は 32bit 長の命令とする．アセンブラは 32bit 命令をサポートしていないが，DC 疑似命令で好きな符号をハンドアセンブルできるから，この仕組みをハックする．</p>
 <p>32bit 命令は以下の形式とする．</p>
 <ul>
@@ -18,8 +19,24 @@
 </ul>
 </li>
 </ul>
-<p>|15&hellip;12|11&hellip;10| 9&hellip; 8| 7&hellip; 0|
-|  op   |  ra   |   rb  |   nd  |</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">15&hellip;12</th>
+					<th style="text-align: center">11&hellip;10</th>
+					<th style="text-align: center">9&hellip; 8</th>
+					<th style="text-align: center">7&hellip; 0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center">op</td>
+					<td style="text-align: center">ra</td>
+					<td style="text-align: center">rb</td>
+					<td style="text-align: center">nd</td>
+			</tr>
+	</tbody>
+</table>
 <ul>
 <li>2 word 目
 <ul>
@@ -33,8 +50,24 @@
 </ul>
 </li>
 </ul>
-<p>|15&hellip;12|11&hellip;10| 9&hellip; 8| 7&hellip; 0|
-|  op   |  ra   |   rb  |   nd  |</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">15&hellip;12</th>
+					<th style="text-align: center">11&hellip;10</th>
+					<th style="text-align: center">9&hellip; 8</th>
+					<th style="text-align: center">7&hellip; 0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center">op</td>
+					<td style="text-align: center">ra</td>
+					<td style="text-align: center">rb</td>
+					<td style="text-align: center">nd</td>
+			</tr>
+	</tbody>
+</table>
 <p>絶対アドレッシングの命令って初めて見たかもしれない．でも動けばいいんです．</p>
 <h1 id="実装する">実装する<a href="#%e5%ae%9f%e8%a3%85%e3%81%99%e3%82%8b" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" class="feather">
@@ -180,7 +213,7 @@
 *
 	SET HLT
 *
-</code></pre><p>動作確認用のプログラムは以下の通り．正確に実行されると，メッセージが出力されるはずである．もちろん，ジャンプ先は通常のジャンプ命令では到達不能である．</p>
+</code></pre><p>動作確認用のプログラムは以下の通り．期待通りロングジャンプに成功すると，出力にメッセージが表示されるはずである．もちろん，ジャンプ先は通常のジャンプ命令では到達不能である．</p>
 <pre tabindex="0"><code>TITLE SAMPLE
         ORG 0140
         EX 0, X&#34;81(0)
