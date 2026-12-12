@@ -1,4 +1,74 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>MICRO-1 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/micro-1/</link><description>Recent content in MICRO-1 on Kenta Arai Webpage</description><generator>Hugo -- 0.171.2</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 19:35:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/micro-1/index.xml" rel="self" type="application/rss+xml"/><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p><strong>追記：BIX 命令使えば良かったのでは&hellip;？まあ，その場合は戻るアドレスをどこかに書いておかないといけないから，BIX とロングジャンプは一長一短か．</strong></p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>MICRO-1 on Kenta Arai Webpage</title><link>https://Kenta11.github.io/tags/micro-1/</link><description>Recent content in MICRO-1 on Kenta Arai Webpage</description><generator>Hugo -- 0.172.1</generator><language>en</language><lastBuildDate>Sat, 12 Dec 2026 16:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/tags/micro-1/index.xml" rel="self" type="application/rss+xml"/><item><title>【Claude という劇薬】MICRO-1 で OS が動いた</title><link>https://Kenta11.github.io/posts/2026-12-12-micro1-os/</link><pubDate>Sat, 12 Dec 2026 16:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-12-micro1-os/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h1 id="経緯">経緯<a href="#%e7%b5%8c%e7%b7%af" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p><a href="../2026-12-07-micro1-long-jump" >前回の記事</a> で既存の命令よりも遠い場所にあるサブルーチンに BSR で飛んで，RET で戻ってくる命令を実現した．実は一部を Claude にやってもらった．ふと MICRO-1 向けに C コンパイラが作れるのか気になり，Claude にお願いしてみた．</p>
+<h1 id="micro-1-向け-c-コンパイラ">MICRO-1 向け C コンパイラ<a href="#micro-1-%e5%90%91%e3%81%91-c-%e3%82%b3%e3%83%b3%e3%83%91%e3%82%a4%e3%83%a9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>で，<a href="https://github.com/Kenta11/lcc-micro1" target="_blank" >C コンパイラができてしまった</a>．lcc という ANSI C compiler を MICRO-1 向けに移植して，C 言語のサブセットを MICRO-1 のプログラム向けにコンパイルできる．<a href="https://github.com/Kenta11/micro1-libc" target="_blank" >libc も作ってもらった</a>．できるんだ&hellip;．</p>
+<p>最初に作ってもらった後，気になるところをいくつか直してもらったが，おもちゃとしては十分な完成度だと思う．実装そのものは数分だった．</p>
+<h1 id="micro-1-向け-os">MICRO-1 向け OS<a href="#micro-1-%e5%90%91%e3%81%91-os" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>コンパイラができたなら，OS も作れるだろうということで，<a href="https://github.com/Kenta11/micro1-os" target="_blank" >作ってもらった</a>．もう何でもできるな．</p>
+<p>MICRO-1 には MMU もなければ割り込みもないので，できた OS は現代の OS からはかなりかけ離れている．でも Unix っぽい shell が動いている．ed とアセンブラも載せたので，shell 上でプログラムを書いて，アセンブルして，実行することができる．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> make sim <span class="nv">M1SIM</span><span class="o">=</span>../micro1/m1sim <span class="nv">MICROONE</span><span class="o">=</span>../../tools/MICROONE.O
+</span></span><span class="line"><span class="cl"><span class="go">tools/console.sh
+</span></span></span><span class="line"><span class="cl"><span class="go"> __  __  ___   ___  ___   ___           _     ___   ___
+</span></span></span><span class="line"><span class="cl"><span class="go">|  \/  ||_ _| / __|| _ \ / _ \  ______ / |   / _ \ / __|
+</span></span></span><span class="line"><span class="cl"><span class="go">| |\/| | | | | (__ |   /| (_) ||______|| |  | (_) |\__ \
+</span></span></span><span class="line"><span class="cl"><span class="go">|_|  |_||___| \___||_|_\ \___/         |_|   \___/ |___/
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">built Dec 12 2026 13:14:51
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  file system: 384 blocks of 64 words
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  unpacked 28 files
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  171 blocks free
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  starting /bin/sh
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span> ls
+</span></span><span class="line"><span class="cl"><span class="go">primes hello
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span> mkdir myhello
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> myhello
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> ed myhello.s
+</span></span><span class="line"><span class="cl"><span class="go">a
+</span></span></span><span class="line"><span class="cl"><span class="go">TITLE HELLO
+</span></span></span><span class="line"><span class="cl"><span class="go">ORG 0
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;48
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;65
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;6C
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;6F
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;0A
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, 0
+</span></span></span><span class="line"><span class="cl"><span class="go">BIX 1,0
+</span></span></span><span class="line"><span class="cl"><span class="go">END
+</span></span></span><span class="line"><span class="cl"><span class="go">.
+</span></span></span><span class="line"><span class="cl"><span class="go">w
+</span></span></span><span class="line"><span class="cl"><span class="go">141
+</span></span></span><span class="line"><span class="cl"><span class="go">q
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span> asm myhello.s
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> ./myhello
+</span></span><span class="line"><span class="cl"><span class="go">Hello
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span>
+</span></span></code></pre></div><h1 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>Coding agent が発達してから明らかに世界が変わってしまった．学生の頃にひーひー言いながら何か月もかけて自作コンパイラを作っていたのがアホらしく感じる．まさに劇薬．</p>
+<p>ただし，作る労力が限りなく 0 になっただけで，依然としてレビュは人間の責任だし，これが製品であれば製造者責任が付いて回る．自力でコンパイラや CPU を作った経験が無価値になるわけではなくて，むしろ coding agent を使う上でそのような経験がますます重要になると思う．何かを作ったことが無い人がレビュできる筈がないし，それは今も昔も変わらないだろう．</p>
+<p>AI は用法用量を守ってお使いください．</p>
+]]></content></item><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p><strong>追記：BIX 命令使えば良かったのでは&hellip;？まあ，その場合は戻るアドレスをどこかに書いておかないといけないから，BIX とロングジャンプは一長一短か．</strong></p>
 <p>久しぶりに MICRO-1 を触る機会があり，このマシンではジャンプできる範囲が狭いという点を思い出した．前に投稿した電卓プログラムはそれが原因で，最初に書いたバージョンではうまく動かなかった．そのため，うまくジャンプできるように，サブルーチンの並びを変えたり，命令数を削るなどの涙ぐましい努力をしたことを覚えている．</p>
 <p>ジャンプできる範囲が狭い理由は機械命令の実装にあって，PC 相対で 8bit の即値を加算する仕組みだからである．つまり，メモリ空間は 16bit と広大であるが，ジャンプできる範囲は命令のアドレスから -128 から 127 の範囲である．ちょっと長いサブルーチンを書いてしまうと，そのサブルーチンをまたぐようなジャンプができなくなる．（現にそれで苦しんだ）</p>
 <p>ただし，ジャンプできる範囲が狭いのは「機械命令の実装」が理由である．すなわち MICRO-1 そのものはジャンプできる範囲を制限しない．幸いにも EX 命令は好きに実装できる上に，よく考えたら命令長は 16 bit でなくてもいいのである．よって命令内に十分な大きさの即値を持たせて，メモリ空間のどこへでもジャンプできる機械命令を実装する余地があるのである．</p>

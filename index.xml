@@ -1,4 +1,74 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Kenta Arai Webpage</title><link>https://Kenta11.github.io/</link><description>Recent content on Kenta Arai Webpage</description><generator>Hugo -- 0.171.2</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 19:35:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p><strong>追記：BIX 命令使えば良かったのでは&hellip;？まあ，その場合は戻るアドレスをどこかに書いておかないといけないから，BIX とロングジャンプは一長一短か．</strong></p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Kenta Arai Webpage</title><link>https://Kenta11.github.io/</link><description>Recent content on Kenta Arai Webpage</description><generator>Hugo -- 0.172.1</generator><language>en</language><lastBuildDate>Sat, 12 Dec 2026 16:00:00 +0900</lastBuildDate><atom:link href="https://Kenta11.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>【Claude という劇薬】MICRO-1 で OS が動いた</title><link>https://Kenta11.github.io/posts/2026-12-12-micro1-os/</link><pubDate>Sat, 12 Dec 2026 16:00:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-12-micro1-os/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h1 id="経緯">経緯<a href="#%e7%b5%8c%e7%b7%af" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p><a href="../2026-12-07-micro1-long-jump" >前回の記事</a> で既存の命令よりも遠い場所にあるサブルーチンに BSR で飛んで，RET で戻ってくる命令を実現した．実は一部を Claude にやってもらった．ふと MICRO-1 向けに C コンパイラが作れるのか気になり，Claude にお願いしてみた．</p>
+<h1 id="micro-1-向け-c-コンパイラ">MICRO-1 向け C コンパイラ<a href="#micro-1-%e5%90%91%e3%81%91-c-%e3%82%b3%e3%83%b3%e3%83%91%e3%82%a4%e3%83%a9" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>で，<a href="https://github.com/Kenta11/lcc-micro1" target="_blank" >C コンパイラができてしまった</a>．lcc という ANSI C compiler を MICRO-1 向けに移植して，C 言語のサブセットを MICRO-1 のプログラム向けにコンパイルできる．<a href="https://github.com/Kenta11/micro1-libc" target="_blank" >libc も作ってもらった</a>．できるんだ&hellip;．</p>
+<p>最初に作ってもらった後，気になるところをいくつか直してもらったが，おもちゃとしては十分な完成度だと思う．実装そのものは数分だった．</p>
+<h1 id="micro-1-向け-os">MICRO-1 向け OS<a href="#micro-1-%e5%90%91%e3%81%91-os" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>コンパイラができたなら，OS も作れるだろうということで，<a href="https://github.com/Kenta11/micro1-os" target="_blank" >作ってもらった</a>．もう何でもできるな．</p>
+<p>MICRO-1 には MMU もなければ割り込みもないので，できた OS は現代の OS からはかなりかけ離れている．でも Unix っぽい shell が動いている．ed とアセンブラも載せたので，shell 上でプログラムを書いて，アセンブルして，実行することができる．</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> make sim <span class="nv">M1SIM</span><span class="o">=</span>../micro1/m1sim <span class="nv">MICROONE</span><span class="o">=</span>../../tools/MICROONE.O
+</span></span><span class="line"><span class="cl"><span class="go">tools/console.sh
+</span></span></span><span class="line"><span class="cl"><span class="go"> __  __  ___   ___  ___   ___           _     ___   ___
+</span></span></span><span class="line"><span class="cl"><span class="go">|  \/  ||_ _| / __|| _ \ / _ \  ______ / |   / _ \ / __|
+</span></span></span><span class="line"><span class="cl"><span class="go">| |\/| | | | | (__ |   /| (_) ||______|| |  | (_) |\__ \
+</span></span></span><span class="line"><span class="cl"><span class="go">|_|  |_||___| \___||_|_\ \___/         |_|   \___/ |___/
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">built Dec 12 2026 13:14:51
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  file system: 384 blocks of 64 words
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  unpacked 28 files
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  171 blocks free
+</span></span></span><span class="line"><span class="cl"><span class="go">[INFO]  starting /bin/sh
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span> ls
+</span></span><span class="line"><span class="cl"><span class="go">primes hello
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span> mkdir myhello
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> myhello
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> ed myhello.s
+</span></span><span class="line"><span class="cl"><span class="go">a
+</span></span></span><span class="line"><span class="cl"><span class="go">TITLE HELLO
+</span></span></span><span class="line"><span class="cl"><span class="go">ORG 0
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;48
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;65
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;6C
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;6F
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, X&#34;0A
+</span></span></span><span class="line"><span class="cl"><span class="go">WIO LPT
+</span></span></span><span class="line"><span class="cl"><span class="go">LC 0, 0
+</span></span></span><span class="line"><span class="cl"><span class="go">BIX 1,0
+</span></span></span><span class="line"><span class="cl"><span class="go">END
+</span></span></span><span class="line"><span class="cl"><span class="go">.
+</span></span></span><span class="line"><span class="cl"><span class="go">w
+</span></span></span><span class="line"><span class="cl"><span class="go">141
+</span></span></span><span class="line"><span class="cl"><span class="go">q
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span> asm myhello.s
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> ./myhello
+</span></span><span class="line"><span class="cl"><span class="go">Hello
+</span></span></span><span class="line"><span class="cl"><span class="gp">$</span>
+</span></span></code></pre></div><h1 id="おわりに">おわりに<a href="#%e3%81%8a%e3%82%8f%e3%82%8a%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" class="feather">
+      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
+      <line x1="8" y1="12" x2="16" y2="12"></line>
+   </svg></a></h1>
+<p>Coding agent が発達してから明らかに世界が変わってしまった．学生の頃にひーひー言いながら何か月もかけて自作コンパイラを作っていたのがアホらしく感じる．まさに劇薬．</p>
+<p>ただし，作る労力が限りなく 0 になっただけで，依然としてレビュは人間の責任だし，これが製品であれば製造者責任が付いて回る．自力でコンパイラや CPU を作った経験が無価値になるわけではなくて，むしろ coding agent を使う上でそのような経験がますます重要になると思う．何かを作ったことが無い人がレビュできる筈がないし，それは今も昔も変わらないだろう．</p>
+<p>AI は用法用量を守ってお使いください．</p>
+]]></content></item><item><title>MICRO-1 でロングジャンプをする</title><link>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</link><pubDate>Mon, 07 Dec 2026 19:35:00 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2026-12-07-micro1-long-jump/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<p><strong>追記：BIX 命令使えば良かったのでは&hellip;？まあ，その場合は戻るアドレスをどこかに書いておかないといけないから，BIX とロングジャンプは一長一短か．</strong></p>
 <p>久しぶりに MICRO-1 を触る機会があり，このマシンではジャンプできる範囲が狭いという点を思い出した．前に投稿した電卓プログラムはそれが原因で，最初に書いたバージョンではうまく動かなかった．そのため，うまくジャンプできるように，サブルーチンの並びを変えたり，命令数を削るなどの涙ぐましい努力をしたことを覚えている．</p>
 <p>ジャンプできる範囲が狭い理由は機械命令の実装にあって，PC 相対で 8bit の即値を加算する仕組みだからである．つまり，メモリ空間は 16bit と広大であるが，ジャンプできる範囲は命令のアドレスから -128 から 127 の範囲である．ちょっと長いサブルーチンを書いてしまうと，そのサブルーチンをまたぐようなジャンプができなくなる．（現にそれで苦しんだ）</p>
 <p>ただし，ジャンプできる範囲が狭いのは「機械命令の実装」が理由である．すなわち MICRO-1 そのものはジャンプできる範囲を制限しない．幸いにも EX 命令は好きに実装できる上に，よく考えたら命令長は 16 bit でなくてもいいのである．よって命令内に十分な大きさの即値を持たせて，メモリ空間のどこへでもジャンプできる機械命令を実装する余地があるのである．</p>
@@ -1257,217 +1327,4 @@ INFO: [Common 17-206] Exiting vitis_hls at Fri Apr 28 12:31:04 2023...
 </span></span><span class="line"><span class="cl">      File <span class="s1">&#39;src/main.rs&#39;</span>, line 129, column <span class="m">5</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">Stopping here.
-</span></span></code></pre></div>]]></content></item><item><title>Operating System development tutorials in Rust on the Raspberry Pi をする #2</title><link>https://Kenta11.github.io/posts/2023-01-31-rust-raspberrypi-os-tutorials/</link><pubDate>Tue, 31 Jan 2023 22:17:41 +0900</pubDate><author>Kenta Arai</author><guid>https://Kenta11.github.io/posts/2023-01-31-rust-raspberrypi-os-tutorials/</guid><description>&amp;lt;no value&amp;gt;</description><content type="text/html" mode="escaped"><![CDATA[<h1 id="はじめに">はじめに<a href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" class="feather">
-      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
-   </svg></a></h1>
-<p><a href="../2023-01-30-rust-raspberrypi-os-tutorials" >前回</a>の続きから．</p>
-<h1 id="02_runtime_init"><a href="https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials/tree/master/02_runtime_init" target="_blank" >02_runtime_init</a><a href="#02_runtime_init" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" class="feather">
-      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
-   </svg></a></h1>
-<ul>
-<li><code>_start</code> で主記憶の初期化を行う</li>
-<li>初期化後に <code>_start_rust</code>（<code>src/_arch/aarch64/cpu/boot.rs</code>）にエントリし，<code>kernel_init</code>（<code>src/main.rs</code>）を実行する</li>
-</ul>
-<h2 id="セクションの構成">セクションの構成<a href="#%e3%82%bb%e3%82%af%e3%82%b7%e3%83%a7%e3%83%b3%e3%81%ae%e6%a7%8b%e6%88%90" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" class="feather">
-      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
-   </svg></a></h2>
-<ul>
-<li>
-<p>DRAM の先頭アドレスは 0x80000</p>
-</li>
-<li>
-<p>以下，リンカスクリプトで指定されているセクション</p>
-</li>
-<li>
-<p>.boot_core_stack：boot 用のスタック？</p>
-</li>
-<li>
-<p>.text：機械語命令列</p>
-</li>
-<li>
-<p>.rodata：read-only データ．8バイトアラインされている．</p>
-</li>
-<li>
-<p>.data：読み書き可能なデータ領域．初期化されない．</p>
-</li>
-<li>
-<p>.bss：読み書き可能なデータ領域．初期化される．16バイトアラインされている．</p>
-</li>
-<li>
-<p>.got：何に使うのか分からない</p>
-</li>
-</ul>
-<h2 id="bootrs">boot.rs<a href="#bootrs" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" class="feather">
-      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
-   </svg></a></h2>
-<ul>
-<li><code>MPIDR_EL1</code>：<code>PE (Processor Element)</code> を識別するためのレジスタ</li>
-<li><code>CONST_CORE_ID_MASK</code> は <code>src/_arch/aarch64/cpu/boot.rs</code> で定義されている定数か
-<ul>
-<li>0b11 なので 3番目の PE が boot core として初期化処理を行う</li>
-<li>他の PE は <code>L_parking_loop</code> で無限ループ（=何もさせない）</li>
-</ul>
-</li>
-<li>x0, x1 レジスタにそれぞれ <code>__bss_start</code>, <code>__bss_end_exclusive</code> をセット</li>
-<li>.bss をゼロ埋め
-<ul>
-<li>アセンブリ命令：<code>stp	xzr, xzr, [x0], #16</code>
-<ul>
-<li>stp: レジスタペアの内容を主記憶に書き込み</li>
-<li>xzr: ゼロレジスタ</li>
-<li>[x0]: 書き込み先のポインタ</li>
-<li>#16: 書き込み先アドレスへのオフセット
-<ul>
-<li>stp 命令による書き込み後，x0 += 16 される</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><code>.L_prepare_rust</code> 以降
-<ul>
-<li>スタックポインタを機械語命令列の先頭へセット</li>
-<li><code>_start_rust</code> へ分岐</li>
-</ul>
-</li>
-</ul>
-<h1 id="実行結果">実行結果<a href="#%e5%ae%9f%e8%a1%8c%e7%b5%90%e6%9e%9c" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" class="feather">
-      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
-   </svg></a></h1>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ make
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">Compiling kernel ELF - rpi3
-</span></span><span class="line"><span class="cl">   Compiling tock-registers v0.8.1
-</span></span><span class="line"><span class="cl">   Compiling mingo v0.2.0 <span class="o">(</span>/home/kenta/Git/Kenta11/rust-raspberrypi-OS-tutorials/02_runtime_init<span class="o">)</span>
-</span></span><span class="line"><span class="cl">   Compiling aarch64-cpu v9.0.0
-</span></span><span class="line"><span class="cl">    Finished release <span class="o">[</span>optimized<span class="o">]</span> target<span class="o">(</span>s<span class="o">)</span> in 5.86s
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">Generating stripped binary
-</span></span><span class="line"><span class="cl">        Name kernel8.img
-</span></span><span class="line"><span class="cl">        Size <span class="m">1</span> KiB
-</span></span><span class="line"><span class="cl">$ sudo make qemu
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">Launching QEMU
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00000300:  d2801b05  mov      x5, <span class="c1">#0xd8</span>
-</span></span><span class="line"><span class="cl">0x00000304:  d53800a6  mrs      x6, mpidr_el1
-</span></span><span class="line"><span class="cl">0x00000308:  924004c6  and      x6, x6, <span class="c1">#3</span>
-</span></span><span class="line"><span class="cl">0x0000030c:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00000310:  f86678a4  ldr      x4, <span class="o">[</span>x5, x6, lsl <span class="c1">#3]</span>
-</span></span><span class="line"><span class="cl">0x00000314:  b4ffffc4  cbz      x4, <span class="c1">#0x30c</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00000300:  d2801b05  mov      x5, <span class="c1">#0xd8</span>
-</span></span><span class="line"><span class="cl">0x00000304:  d53800a6  mrs      x6, mpidr_el1
-</span></span><span class="line"><span class="cl">0x00000308:  924004c6  and      x6, x6, <span class="c1">#3</span>
-</span></span><span class="line"><span class="cl">0x0000030c:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00000310:  f86678a4  ldr      x4, <span class="o">[</span>x5, x6, lsl <span class="c1">#3]</span>
-</span></span><span class="line"><span class="cl">0x00000314:  b4ffffc4  cbz      x4, <span class="c1">#0x30c</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00000000:  580000c0  ldr      x0, <span class="c1">#0x18</span>
-</span></span><span class="line"><span class="cl">0x00000004:  aa1f03e1  mov      x1, xzr
-</span></span><span class="line"><span class="cl">0x00000008:  aa1f03e2  mov      x2, xzr
-</span></span><span class="line"><span class="cl">0x0000000c:  aa1f03e3  mov      x3, xzr
-</span></span><span class="line"><span class="cl">0x00000010:  <span class="m">58000084</span>  ldr      x4, <span class="c1">#0x20</span>
-</span></span><span class="line"><span class="cl">0x00000014:  d61f0080  br       x4
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00000300:  d2801b05  mov      x5, <span class="c1">#0xd8</span>
-</span></span><span class="line"><span class="cl">0x00000304:  d53800a6  mrs      x6, mpidr_el1
-</span></span><span class="line"><span class="cl">0x00000308:  924004c6  and      x6, x6, <span class="c1">#3</span>
-</span></span><span class="line"><span class="cl">0x0000030c:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00000310:  f86678a4  ldr      x4, <span class="o">[</span>x5, x6, lsl <span class="c1">#3]</span>
-</span></span><span class="line"><span class="cl">0x00000314:  b4ffffc4  cbz      x4, <span class="c1">#0x30c</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x0000030c:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00000310:  f86678a4  ldr      x4, <span class="o">[</span>x5, x6, lsl <span class="c1">#3]</span>
-</span></span><span class="line"><span class="cl">0x00000314:  b4ffffc4  cbz      x4, <span class="c1">#0x30c</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x0000030c:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00000310:  f86678a4  ldr      x4, <span class="o">[</span>x5, x6, lsl <span class="c1">#3]</span>
-</span></span><span class="line"><span class="cl">0x00000314:  b4ffffc4  cbz      x4, <span class="c1">#0x30c</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080000:  d53800a0  mrs      x0, mpidr_el1
-</span></span><span class="line"><span class="cl">0x00080004:  <span class="m">92400400</span>  and      x0, x0, <span class="c1">#3</span>
-</span></span><span class="line"><span class="cl">0x00080008:  <span class="m">58000241</span>  ldr      x1, <span class="c1">#0x80050</span>
-</span></span><span class="line"><span class="cl">0x0008000c:  eb01001f  cmp      x0, x1
-</span></span><span class="line"><span class="cl">0x00080010:  540001a1  b.ne     <span class="c1">#0x80044</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x0000030c:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00000310:  f86678a4  ldr      x4, <span class="o">[</span>x5, x6, lsl <span class="c1">#3]</span>
-</span></span><span class="line"><span class="cl">0x00000314:  b4ffffc4  cbz      x4, <span class="c1">#0x30c</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080014:  d503201f  nop      
-</span></span><span class="line"><span class="cl">0x00080018:  <span class="m">10000440</span>  adr      x0, <span class="c1">#0x800a0</span>
-</span></span><span class="line"><span class="cl">0x0008001c:  d503201f  nop      
-</span></span><span class="line"><span class="cl">0x00080020:  <span class="m">10000401</span>  adr      x1, <span class="c1">#0x800a0</span>
-</span></span><span class="line"><span class="cl">0x00080024:  eb01001f  cmp      x0, x1
-</span></span><span class="line"><span class="cl">0x00080028:  <span class="m">54000060</span>  b.eq     <span class="c1">#0x80034</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080034:  d503201f  nop      
-</span></span><span class="line"><span class="cl">0x00080038:  10fffe40  adr      x0, <span class="c1">#0x80000</span>
-</span></span><span class="line"><span class="cl">0x0008003c:  9100001f  mov      sp, x0
-</span></span><span class="line"><span class="cl">0x00080040:  <span class="m">14000008</span>  b        <span class="c1">#0x80060</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080060:  <span class="m">94000004</span>  bl       <span class="c1">#0x80070</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080070:  <span class="m">94000004</span>  bl       <span class="c1">#0x80080</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080080:  97fffffe  bl       <span class="c1">#0x80078</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080078:  <span class="m">94000006</span>  bl       <span class="c1">#0x80090</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">----------------
-</span></span><span class="line"><span class="cl">IN: 
-</span></span><span class="line"><span class="cl">0x00080090:  d503205f  wfe      
-</span></span><span class="line"><span class="cl">0x00080094:  17ffffff  b        <span class="c1">#0x80090</span>
-</span></span></code></pre></div><h1 id="感想">感想<a href="#%e6%84%9f%e6%83%b3" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" class="feather">
-      <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
-   </svg></a></h1>
-<ul>
-<li>Rust コードを実行できるようになったので，いよいよ Rust で書いた OS の機能で遊べそうだ</li>
-<li>stp が一命令で色々できることにビックリした
-<ul>
-<li>MIPS や RISC-V の方が慣れているので，ARM が CISC プロセッサのように思えてしまう</li>
-</ul>
-</li>
-</ul>
-]]></content></item></channel></rss>
+</span></span></code></pre></div>]]></content></item></channel></rss>
