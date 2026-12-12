@@ -9,7 +9,7 @@
       <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"></path>
       <line x1="8" y1="12" x2="16" y2="12"></line>
    </svg></a></h1>
-<p>で，<a href="https://github.com/Kenta11/lcc-micro1" target="_blank" >C コンパイラができてしまった</a>．lcc という ANSI C compiler を MICRO-1 向けに移植して，C 言語のサブセットを MICRO-1 のプログラム向けにコンパイルできる．<a href="https://github.com/Kenta11/micro1-libc" target="_blank" >libc も作ってもらった</a>．できるんだ&hellip;．</p>
+<p>で，<a href="https://github.com/Kenta11/lcc-micro1" target="_blank" >C コンパイラができてしまった</a>．lcc という ANSI C compiler を MICRO-1 向けに移植して，C 言語のサブセットを MICRO-1 向けにコンパイルできるようになった．<a href="https://github.com/Kenta11/micro1-libc" target="_blank" >libc も作ってもらった</a>．できるんだ&hellip;．</p>
 <p>最初に作ってもらった後，気になるところをいくつか直してもらったが，おもちゃとしては十分な完成度だと思う．実装そのものは数分だった．</p>
 <h1 id="micro-1-向け-os">MICRO-1 向け OS<a href="#micro-1-%e5%90%91%e3%81%91-os" class="anchor" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" class="feather">
