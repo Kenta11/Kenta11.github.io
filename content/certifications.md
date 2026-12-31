@@ -5,9 +5,10 @@ date: 2026-12-31T00:00:00+09:00
 
 ## AWS 認定/AWS Certification
 
+<div style="display: flex; flex-wrap: wrap; gap: 1rem;">
 <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="836bb891-cfc3-4d14-8bcb-99d033db754e" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-
 <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="64d568df-16d6-449f-8412-2672b129e16b" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+</div>
 
 ## 統計検定/Japan Statistical Society Certificate
 
