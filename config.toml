@@ -93,6 +93,11 @@ enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/func
     url = "/publications/"
     weight = 40
 
+  [[menu.main]]
+    name = "Certifications"
+    url = "/certifications/"
+    weight = 50
+
 [markup]
   [markup.highlight]
     noClasses = false  # Style code blocks with the theme CSS
