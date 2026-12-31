@@ -5,7 +5,8 @@ date: 2023-01-15T00:00:00+09:00
 
 # 参加中のプロジェクト/A project I am participating in
 
-- [The tree command](https://gitlab.com/OldManProgrammer/unix-tree)
+- [Veryl](https://github.com/veryl-lang/veryl)
+- [The tree command](http://oldmanprogrammer.net/source.php?dir=projects/tree)
 
 # 参加したプロジェクト/A Project I participated in
 
