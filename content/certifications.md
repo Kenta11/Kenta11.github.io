@@ -1,9 +1,7 @@
 ---
-title: Certifications
+title: 資格/Certifications
 date: 2026-12-31T00:00:00+09:00
 ---
-
-# 資格/Certifications
 
 ## AWS 認定/AWS Certification
 

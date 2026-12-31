@@ -3,14 +3,14 @@ title: Projects
 date: 2023-01-15T00:00:00+09:00
 ---
 
-# 参加中のプロジェクト/A project I am participating in
+## 参加中/Current
 
 - [Veryl](https://github.com/veryl-lang/veryl)
 - [The tree command](http://oldmanprogrammer.net/source.php?dir=projects/tree)
 
-# 参加したプロジェクト/A Project I participated in
+## 終了/Past
 
-## The Rust Programming Language 読書会/The Rust Programming Language Reading
+### The Rust Programming Language 読書会/The Rust Programming Language Reading
 
 - #1 : https://kenta11.github.io/slides/20210716-reading-trpl-public
 - #3 : https://kenta11.github.io/slides/20210820-reading-trpl-public

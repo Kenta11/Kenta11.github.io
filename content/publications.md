@@ -1,9 +1,7 @@
 ---
-title: Publications
+title: 論文/Publications
 date: 2026-12-27T00:00:00+09:00
 ---
-
-# 論文
 
 ## 2023 年度
 
