@@ -12,7 +12,11 @@ date: 2026-12-31T00:00:00+09:00
 
 ## 統計検定/Japan Statistical Society Certificate
 
-[![統計検定2級のオープンバッジ](/images/toukei-kentei-2.png)](https://www.openbadge-global.com/api/v1.0/openBadge/v2/Wallet/Public/GetAssertionShare/QmdoekxJOWFFTzArZnFieTZVWGJHdz09)
+<div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+<a href="https://www.openbadge-global.com/api/v1.0/openBadge/v2/Wallet/Public/GetAssertionShare/QmdoekxJOWFFTzArZnFieTZVWGJHdz09"><img src="/images/toukei-kentei-2.png" alt="統計検定2級のオープンバッジ"></a>
+<a href="https://www.openbadge-global.com/api/v1.0/openBadge/v2/Wallet/Public/GetAssertionShare/RDZUcEtrNEpTQUs1RWhya2JGYnZSZz09"><img src="/images/toukei-kentei-3.png" alt="統計検定3級のオープンバッジ"></a>
+<a href="https://www.openbadge-global.com/api/v1.0/openBadge/v2/Wallet/Public/GetAssertionShare/T29POTRQVUFNa1ZLTnhZYjFVbThsZz09"><img src="/images/toukei-kentei-4.png" alt="統計検定4級のオープンバッジ"></a>
+</div>
 
 ## 情報処理技術者試験/Information Technology Engineers Examination
 
